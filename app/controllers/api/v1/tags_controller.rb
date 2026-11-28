@@ -8,6 +8,13 @@ class Api::V1::TagsController < ApplicationController
       .where(user_id: current_user.id)
       .page(params[:page])
 
-    render json: { resources: tags }
+    render json: {
+      resources: tags,
+      pager: {
+        page: params[:page] || 1,
+        per_page: Tag.default_per_page,
+        count: Tag.count
+      }
+    }
   end
 end
