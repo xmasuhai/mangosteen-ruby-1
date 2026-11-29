@@ -33,6 +33,7 @@ resource "账目" do
       expect(status).to eq 200
       json = JSON.parse response_body
       expect(json["resources"].size).to eq 10
+      expect(json['pager']['count']).to eq 11
     end
   end
 end
