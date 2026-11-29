@@ -22,12 +22,14 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 10
+      expect(json['pager']['count']).to eq 11
 
       # page=2
       get '/api/v1/items?page=2', headers: user1.generate_auth_header
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
+      expect(json['pager']['count']).to eq 11
     end
     it "按日期筛选" do
       user = User.create email: '1@163.com'
@@ -41,6 +43,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 2
+      expect(json['pager']['count']).to eq 3
       expect(json['resources'][0]['id']).to eq item1.id
       expect(json['resources'][1]['id']).to eq item2.id
       expect(json['resources'][0]['id']).not_to eq item2.id
@@ -58,6 +61,8 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
+      expect(json['pager']['count']).to eq 1
+
       expect(json['resources'][0]['id']).to eq item1.id
     end
     it "按日期筛选（边界条件：开始日期范围未传参完整）" do
@@ -69,6 +74,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
+      expect(json['pager']['count']).to eq 2
       expect(json['resources'][0]['id']).to eq item1.id
       expect(json['resources'][0]['id']).not_to eq item2.id
     end
