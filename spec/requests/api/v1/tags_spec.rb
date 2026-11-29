@@ -24,6 +24,44 @@ RSpec.describe "Api::V1::Tags", type: :request do
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
     end
+  end
 
+  describe "创建标签" do
+    it "未登录创建标签" do
+      post '/api/v1/tags', params: { name: 'tag1', sign: '😄' }
+      expect(response).to have_http_status :unauthorized
+    end
+    it "已登录创建标签" do
+      tag = { name: 'tag1', sign: '😄' }
+      user = User.create email: '1@163.com'
+      post '/api/v1/tags', headers: user.generate_auth_header,
+        params: tag
+
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+      expect(json['resource']['id']).to be_an(Numeric)
+      expect(json['resource']["name"]).to eq tag[:name]
+      expect(json['resource']["sign"]).to eq tag[:sign]
+    end
+    it "创建标签失败，没填 name" do
+      tag = { name: 'tag1', sign: '😄' }
+      user = User.create email: '1@163.com'
+      post '/api/v1/tags', headers: user.generate_auth_header,
+        params: tag.except(:name)
+
+      expect(response).to have_http_status :unprocessable_content # 422
+      json = JSON.parse response.body
+      expect(json['errors']["name"][0]).to eq "can't be blank"
+    end
+    it "创建标签失败，没填 sign" do
+      tag = { name: 'tag1', sign: '😄' }
+      user = User.create email: '1@163.com'
+      post '/api/v1/tags', headers: user.generate_auth_header,
+        params: tag.except(:sign)
+
+      expect(response).to have_http_status :unprocessable_content # 422
+      json = JSON.parse response.body
+      expect(json['errors']["sign"][0]).to eq "can't be blank"
+    end
   end
 end

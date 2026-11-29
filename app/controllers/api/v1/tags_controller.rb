@@ -3,7 +3,7 @@ class Api::V1::TagsController < ApplicationController
   # @return [Object]
   def index
     current_user = User.find request.env["current_user_id"]
-    return render status :not_found if current_user.nil?
+    return render status :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
     tags = Tag
       .where(user_id: current_user.id)
       .page(params[:page])
@@ -16,5 +16,19 @@ class Api::V1::TagsController < ApplicationController
         count: Tag.count
       }
     }
+  end
+
+  # 创建标签.
+  # @return [Object?]
+  def create
+    current_user = User.find request.env["current_user_id"]
+    return render status :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
+
+    tag = Tag.create name: params[:name], sign: params[:sign], user_id: current_user.id
+    if tag.save
+      render json: { resource: tag }, status: :ok
+    else
+      render json: { errors: tag.errors }, status: :unprocessable_entity # 422
+    end
   end
 end
