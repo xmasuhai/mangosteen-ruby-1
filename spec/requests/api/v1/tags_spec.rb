@@ -45,7 +45,7 @@ RSpec.describe "Api::V1::Tags", type: :request do
       expect(json['resource']["name"]).to eq tag[:name]
       expect(json['resource']["sign"]).to eq tag[:sign]
     end
-    it "创建标签失败，没填 name" do
+    it "登录后，创建标签失败，没填 name" do
       tag = { name: 'tag1', sign: '😄' }
       user = User.create email: '1@163.com'
       post '/api/v1/tags', headers: user.generate_auth_header,
@@ -55,7 +55,7 @@ RSpec.describe "Api::V1::Tags", type: :request do
       json = JSON.parse response.body
       expect(json['errors']["name"][0]).to eq "can't be blank"
     end
-    it "创建标签失败，没填 sign" do
+    it "登录后，创建标签失败，没填 sign" do
       tag = { name: 'tag1', sign: '😄' }
       user = User.create email: '1@163.com'
       post '/api/v1/tags', headers: user.generate_auth_header,
@@ -82,29 +82,33 @@ RSpec.describe "Api::V1::Tags", type: :request do
 
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
-      expect(json['resource']['id']).to be_an(Numeric)
+      expect(json['resource']['id']).to eq tag.id
       expect(json['resource']["name"]).to eq 'y'
       expect(json['resource']["sign"]).to eq '🐱'
     end
-    it "更新标签失败，没填 name" do
-      tag = { name: 'tag1', sign: '😄' }
+    it "登录后，部分更新标签，没填 sign" do
       user = User.create email: '1@163.com'
-      patch '/api/v1/tags', headers: user.generate_auth_header,
-        params: tag.except(:name)
+      tag = Tag.create name: 'x', sign: '😄', user_id: user.id
+      patch "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header,
+        params: { name: 'y' }
 
-      expect(response).to have_http_status :unprocessable_content # 422
+      expect(response).to have_http_status :ok
       json = JSON.parse response.body
-      expect(json['errors']["name"][0]).to eq "can't be blank"
+      expect(json['resource']['id']).to eq tag.id
+      expect(json['resource']["name"]).to eq 'y'
+      expect(json['resource']["sign"]).to eq tag.sign
     end
-    it "更新标签失败，没填 sign" do
-      tag = { name: 'tag1', sign: '😄' }
+    it "登录后，部分更新标签，没填 name" do
       user = User.create email: '1@163.com'
-      patch '/api/v1/tags', headers: user.generate_auth_header,
-        params: tag.except(:sign)
+      tag = Tag.create name: 'x', sign: '😄', user_id: user.id
+      patch "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header,
+        params: { sign: '🐱' }
 
-      expect(response).to have_http_status :unprocessable_content # 422
+      expect(response).to have_http_status :ok
       json = JSON.parse response.body
-      expect(json['errors']["sign"][0]).to eq "can't be blank"
+      expect(json['resource']['id']).to eq tag.id
+      expect(json['resource']["name"]).to eq tag.name
+      expect(json['resource']["sign"]).to eq '🐱'
     end
   end
 end

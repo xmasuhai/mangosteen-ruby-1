@@ -33,4 +33,17 @@ class Api::V1::TagsController < ApplicationController
       render json: { errors: tag.errors }, status: :unprocessable_entity # 422
     end
   end
+
+  # 修改标签.
+  # @return [Object]
+  def update
+    tag = Tag.find params[:id]
+    # tag.update name: params[:name], sign: params[:sign]
+    tag.update params.permit(:name, :sign)
+    if tag.errors.empty?
+      render json: { resource: tag }
+    else
+      render json: { errors: tag.errors }, status: :unprocessable_entity
+    end
+  end
 end
