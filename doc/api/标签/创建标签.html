@@ -122,7 +122,7 @@ table th, table td {
             </thead>
             <tbody>
               <tr>
-                <td>
+                <td class="required">
                     <span class="name">name</span>
                 </td>
                 <td>
@@ -130,7 +130,7 @@ table th, table td {
                 </td>
               </tr>
               <tr>
-                <td>
+                <td class="required">
                     <span class="name">sign</span>
                 </td>
                 <td>
@@ -151,10 +151,42 @@ table th, table td {
             <tbody>
               <tr>
                 <td>
+                    <span class="name">resource[id]</span>
+                </td>
+                <td>
+                  <span class="description">ID</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">resource[name]</span>
+                </td>
+                <td>
+                  <span class="description">标签名称</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">resource[sign]</span>
+                </td>
+                <td>
+                  <span class="description">标签符号</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
                     <span class="name">resource[user_id]</span>
                 </td>
                 <td>
                   <span class="description">用户 ID</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">resource[deleted_at]</span>
+                </td>
+                <td>
+                  <span class="description">删除时间</span>
                 </td>
               </tr>
             </tbody>
@@ -163,7 +195,7 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxNTQsImVtYWlsIjoiMUAxNjMuY29tIiwiZXhwIjoxNzk1OTUwMDI3fQ.o0h0HSRM34wtnKmdCK7afjYO6J4l2aEoXrc_kuYQ2yk
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMTQsImVtYWlsIjoiMUAxNjMuY29tIiwiZXhwIjoxNzk1OTcxNDIyfQ.5Tq_Ua17OwJkpV64SXa37zgdOgJOLTFA61-gCBMI5Cg
 Accept: application/json
 Content-Type: application/json
 Host: example.org
@@ -186,23 +218,23 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;2b249d12ea7cb0be42888d03d8a5e497&quot;
+etag: W/&quot;6f9361500a5511af99302af7606c6d61&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 5b8709fe-649a-470c-a218-2d31cc08ce33
-x-runtime: 0.002843
+x-request-id: 897ec678-bc4f-4360-b1d1-dc71073bfa1d
+x-runtime: 0.003022
 content-length: 163</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
               <h4>Body</h4>
               <pre class="response body">{
   &quot;resource&quot;: {
-    &quot;id&quot;: 545,
-    &quot;user_id&quot;: 154,
+    &quot;id&quot;: 658,
+    &quot;user_id&quot;: 214,
     &quot;name&quot;: &quot;tag1&quot;,
     &quot;sign&quot;: &quot;😄&quot;,
     &quot;deleted_at&quot;: null,
-    &quot;created_at&quot;: &quot;2026-11-29T09:00:27.740Z&quot;,
-    &quot;updated_at&quot;: &quot;2026-11-29T09:00:27.740Z&quot;
+    &quot;created_at&quot;: &quot;2026-11-29T14:57:02.469Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-29T14:57:02.469Z&quot;
   }
 }</pre>
       </div>
