@@ -25,9 +25,9 @@ class Api::V1::ItemsController < ApplicationController
   def create
     item = Item.new amount: params[:amount]
     if item.save
-      render json: { resource: item }
+      render json: { resource: item } # , status: :ok
     else
-      render json: { error: item.errors }
+      render json: { error: item.errors }, status: :unprocessable_entity
     end
   end
 end
