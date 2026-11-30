@@ -97,7 +97,6 @@ RSpec.describe "Api::V1::Tags", type: :request do
         params: { name: 'y', sign: '🐱' }
       expect(response).to have_http_status :forbidden
     end
-
     it "登录后，部分更新标签，没填 sign" do
       user = User.create email: '1@163.com'
       tag = Tag.create name: 'x', sign: '😄', user_id: user.id
@@ -132,6 +131,10 @@ RSpec.describe "Api::V1::Tags", type: :request do
       expect(response).to have_http_status :unauthorized
     end
     it "登录后删除标签" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create name: 'x', sign: '😄', user_id: user.id
+      delete "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header
+      expect(response).to have_http_status :ok
     end
   end
 end

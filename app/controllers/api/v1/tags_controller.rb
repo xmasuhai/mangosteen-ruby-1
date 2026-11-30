@@ -58,4 +58,28 @@ class Api::V1::TagsController < ApplicationController
       render json: { errors: tag.errors }, status: :unprocessable_entity
     end
   end
+
+  # 删除标签.
+  # @raise [StandardError]
+  # @return [Object]
+  def destroy
+    current_user = User.find request.env["current_user_id"]
+    return render status: :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
+
+    others_tag = Tag
+      .where.not(user_id: current_user.id)
+      .find params[:id] rescue nil
+    tag = Tag
+      .where(user_id: current_user.id)
+      .find params[:id] rescue nil
+
+    return render status: :forbidden, json: { errors: "Forbidden" } if tag.nil? && !others_tag.nil?
+    return render status: :not_found, json: { errors: "Not Found" } if tag.nil? && others_tag.nil?
+    tag.deleted_at = Time.now
+    if tag.save && tag.deleted_at.present?
+      render json: { resource: tag }, status: :ok
+    else
+      render json: { errors: tag.errors }, status: :unprocessable_entity
+    end
+  end
 end
