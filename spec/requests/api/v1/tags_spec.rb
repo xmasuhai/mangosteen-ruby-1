@@ -86,6 +86,18 @@ RSpec.describe "Api::V1::Tags", type: :request do
       expect(json['resource']["name"]).to eq 'y'
       expect(json['resource']["sign"]).to eq '🐱'
     end
+    it "已登录，禁止修改其他用户的标签" do
+      user = User.create email: '1@163.com'
+      another_user = User.create email: '2@163.com'
+      # tag = Tag.create name: 'x', sign: '😄', user_id: user.id
+      else_tag = Tag.create name: 'x', sign: '😮', user_id: another_user.id
+
+      patch "/api/v1/tags/#{else_tag.id}",
+        headers: user.generate_auth_header,
+        params: { name: 'y', sign: '🐱' }
+      expect(response).to have_http_status :forbidden
+    end
+
     it "登录后，部分更新标签，没填 sign" do
       user = User.create email: '1@163.com'
       tag = Tag.create name: 'x', sign: '😄', user_id: user.id
@@ -109,6 +121,17 @@ RSpec.describe "Api::V1::Tags", type: :request do
       expect(json['resource']['id']).to eq tag.id
       expect(json['resource']["name"]).to eq tag.name
       expect(json['resource']["sign"]).to eq '🐱'
+    end
+  end
+
+  describe "删除标签" do
+    it "未登录删除标签" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create name: 'x', sign: '😄', user_id: user.id
+      delete "/api/v1/tags/#{tag.id}"
+      expect(response).to have_http_status :unauthorized
+    end
+    it "登录后删除标签" do
     end
   end
 end

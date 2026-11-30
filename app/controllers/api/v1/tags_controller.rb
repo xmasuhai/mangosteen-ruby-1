@@ -24,7 +24,7 @@ class Api::V1::TagsController < ApplicationController
   # @return [Object?]
   def create
     current_user = User.find request.env["current_user_id"]
-    return render status :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
+    return render status: :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
 
     tag = Tag.create name: params[:name], sign: params[:sign], user_id: current_user.id
     if tag.save
@@ -35,10 +35,22 @@ class Api::V1::TagsController < ApplicationController
   end
 
   # 修改标签.
+  # @raise [StandardError]
   # @return [Object]
   def update
-    tag = Tag.find params[:id]
-    # tag.update name: params[:name], sign: params[:sign]
+    current_user = User.find request.env["current_user_id"]
+    return render status: :unauthorized, json: { errors: "Invalid JWT" } if current_user.nil?
+
+    others_tag = Tag
+      .where.not(user_id: current_user.id)
+      .find params[:id] rescue nil
+    tag = Tag
+      .where(user_id: current_user.id)
+      .find params[:id] rescue nil
+
+    return render status: :forbidden, json: { errors: "Forbidden" } if tag.nil? && !others_tag.nil?
+    return render status: :not_found, json: { errors: "Not Found" } if tag.nil? && others_tag.nil?
+
     tag.update params.permit(:name, :sign)
     if tag.errors.empty?
       render json: { resource: tag }
