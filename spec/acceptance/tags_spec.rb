@@ -7,6 +7,25 @@ resource "标签" do
   let(:current_user) { User.create email: '1@163.com' }
   let(:auth) { "Bearer #{current_user.generate_jwt}" }
 
+  get "/api/v1/tags/:id" do
+    let(:tag) { Tag.create name: 'tag1', sign: '😄', user_id: current_user.id }
+    let(:id) { tag.id }
+    with_options scope: :resource do
+      response_field :id, "ID"
+      response_field :name, "标签名称"
+      response_field :sign, "标签符号"
+      response_field :user_id, "用户 ID"
+      response_field :deleted_at, "删除时间"
+    end
+    example "获取单个标签" do
+      do_request
+      expect(status).to eq Rack::Utils.status_code(:ok)
+      json = JSON.parse response_body
+      expect(json["resource"]["id"]).to eq tag.id
+      expect(json["resource"]["user_id"]).to eq tag.user_id
+    end
+  end
+
   get "/api/v1/tags" do
     parameter :page, "页码"
     with_options scope: :resources do
@@ -17,7 +36,7 @@ resource "标签" do
       response_field :deleted_at, "删除时间"
     end
 
-    example "获取标签" do
+    example "获取标签列表" do
       11.times do |i|
         Tag.create name: "tag#{i}", sign: '😄',
           user_id: current_user.id
