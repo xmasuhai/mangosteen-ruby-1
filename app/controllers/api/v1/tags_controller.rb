@@ -39,7 +39,7 @@ class Api::V1::TagsController < ApplicationController
     if tag.save
       render json: { resource: tag }, status: :ok
     else
-      render json: { errors: tag.errors }, status: :unprocessable_entity # 422
+      render json: { errors: tag.errors }, status:  :unprocessable_content # :unprocessable_entity # 旧版 422
     end
   end
 
@@ -64,7 +64,7 @@ class Api::V1::TagsController < ApplicationController
     if tag.errors.empty?
       render json: { resource: tag }
     else
-      render json: { errors: tag.errors }, status: :unprocessable_entity
+      render json: { errors: tag.errors }, status: :unprocessable_content # :unprocessable_entity # 旧版 422
     end
   end
 
@@ -88,7 +88,7 @@ class Api::V1::TagsController < ApplicationController
     if tag.save && tag.deleted_at.present?
       render json: { resource: tag }, status: :ok
     else
-      render json: { errors: tag.errors }, status: :unprocessable_entity
+      render json: { errors: tag.errors }, status:  :unprocessable_content # :unprocessable_entity # 旧版 422
     end
   end
 end
