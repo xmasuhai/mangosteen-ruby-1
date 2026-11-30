@@ -23,11 +23,10 @@ class Api::V1::ItemsController < ApplicationController
   # 创建账目.
   # @return [Object]
   def create
-    # item = Item.new amount: params[:amount], tags_id: params[:tags_id], user_id: request.env["current_user_id"], updated_at: params[:updated_at]
-    item = Item.new params.permit(:amount, :tags_id, :updated_at)
+    item = Item.new params.permit(:amount, :tags_id, :happened_at, :note)
     item.user_id = request.env["current_user_id"]
     if item.save
-      render json: { resource: item } # , status: :ok
+      render json: { resource: item }
     else
       render json: { error: item.errors }, status: :unprocessable_entity
     end

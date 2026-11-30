@@ -97,19 +97,17 @@ RSpec.describe "Api::V1::Items", type: :request do
       post '/api/v1/items', params: { amount: 99 }
       expect(response).to have_http_status :unauthorized
     end
+
     it "登录后创建" do
       user = User.create email: '1@163.com'
+      tag = Tag.create name: 'tag1', sign: '😄', user_id: user.id
       expect {
         post '/api/v1/items',
           headers: user.generate_auth_header,
-          params: { amount: 99 }
+          params: { amount: 99, tags_id: [tag.id] }
       }.to change { Item.count }.by 1
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
-      p("_______________________")
-      p "json"
-      p json
-      p("_______________________")
       expect(json['resource']['id']).to be_an(Numeric)
       expect(json['resource']['amount']).to eq 99
       expect(json['resource']['user_id']).to eq user.id
