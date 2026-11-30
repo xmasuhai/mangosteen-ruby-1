@@ -140,5 +140,16 @@ RSpec.describe "Api::V1::Tags", type: :request do
       # 临时判断，后续改为再次请求单个tag
       expect(tag.deleted_at).not_to eq nil
     end
+    it "登录后删除别人的标签" do
+      user = User.create email: '1@163.com'
+      other = User.create email: '2@163.com'
+      tag = Tag.create name: 'x', sign: '😄', user_id: other.id
+      delete "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header
+      expect(response).to have_http_status :forbidden
+      tag.reload
+      expect(tag.deleted_at).to eq nil
+    end
   end
+
+  # 添加更多测试用例
 end
