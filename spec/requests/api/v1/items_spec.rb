@@ -114,23 +114,23 @@ RSpec.describe "Api::V1::Items", type: :request do
 
   describe "创建账目" do
     it "未登录创建" do
-      post '/api/v1/items', params: { amount: 99 }
+      post '/api/v1/items', params: { amount: 99, tags_id: [1, 2], happened_at: Time.now, kind: 'expense' }
       expect(response).to have_http_status :unauthorized
     end
 
     it "登录后创建" do
       user = User.create email: '1@163.com'
-      tag = Tag.create name: 'tag1', sign: '😄', user_id: user.id
       expect {
         post '/api/v1/items',
           headers: user.generate_auth_header,
-          params: { amount: 99, tags_id: [tag.id], happened_at: Time.now, kind: 'expense' }
+          params: { amount: 99, tags_id: [1, 2], happened_at: Time.now, kind: 'expense' }
       }.to change { Item.count }.by 1
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resource']['id']).to be_an(Numeric)
       expect(json['resource']['amount']).to eq 99
       expect(json['resource']['user_id']).to eq user.id
+      expect(json['resource']['tags_id']).to eq [1, 2]
     end
 
     it "登录后创建时必填 amount、tags_id、happened_at" do
