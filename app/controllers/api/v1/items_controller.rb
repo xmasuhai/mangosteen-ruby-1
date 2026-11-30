@@ -23,7 +23,7 @@ class Api::V1::ItemsController < ApplicationController
   # 创建账目.
   # @return [Object]
   def create
-    item = Item.new params.permit(:amount, :tags_id, :happened_at, :note)
+    item = Item.new params.permit(:amount, :happened_at, :note, tags_id: [])
     item.user_id = request.env["current_user_id"]
     if item.save
       render json: { resource: item }
