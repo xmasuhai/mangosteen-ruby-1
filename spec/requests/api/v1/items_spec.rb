@@ -104,13 +104,24 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect {
         post '/api/v1/items',
           headers: user.generate_auth_header,
-          params: { amount: 99, tags_id: [tag.id] }
+          params: { amount: 99, tags_id: [tag.id], happened_at: Time.now, kind: 'expense' }
       }.to change { Item.count }.by 1
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resource']['id']).to be_an(Numeric)
       expect(json['resource']['amount']).to eq 99
       expect(json['resource']['user_id']).to eq user.id
+    end
+
+    it "登录后创建时必填 amount" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create name: 'tag1', sign: '😄', user_id: user.id
+      post '/api/v1/items',
+        headers: user.generate_auth_header,
+        params: { tags_id: [tag.id], happened_at: Time.now, kind: 'expense' }
+      expect(response).to have_http_status :unprocessable_content # 422
+      json = JSON.parse response.body
+      expect(json['errors']['amount'][0]).to eq "can't be blank"
     end
   end
 

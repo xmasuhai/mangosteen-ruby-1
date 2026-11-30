@@ -28,7 +28,7 @@ class Api::V1::ItemsController < ApplicationController
     if item.save
       render json: { resource: item }
     else
-      render json: { error: item.errors }, status: :unprocessable_entity
+      render json: { errors: item.errors }, status: :unprocessable_content # :unprocessable_entity # 旧版 422
     end
   end
 end
