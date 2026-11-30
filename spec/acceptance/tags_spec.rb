@@ -68,6 +68,7 @@ resource "标签" do
       expect(status).to eq Rack::Utils.status_code(:ok)
       json = JSON.parse response_body
       expect(json["resource"]["id"]).to be_an(Numeric)
+      expect(json["resource"]["user_id"]).to eq current_user.id
       expect(json["resource"]["name"]).to eq name
       expect(json["resource"]["sign"]).to eq sign
     end
