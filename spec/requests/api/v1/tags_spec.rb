@@ -135,6 +135,10 @@ RSpec.describe "Api::V1::Tags", type: :request do
       tag = Tag.create name: 'x', sign: '😄', user_id: user.id
       delete "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header
       expect(response).to have_http_status :ok
+      # tag = Tag.find tag.id
+      tag.reload
+      # 临时判断，后续改为再次请求单个tag
+      expect(tag.deleted_at).not_to eq nil
     end
   end
 end
