@@ -1,12 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe "Api::V1::Tags", type: :request do
-  describe "获取标签" do
-    it "未登录获取标签" do
+  describe "获取标签列表" do
+    it "未登录获取标签列表" do
       get '/api/v1/tags'
       expect(response).to have_http_status :unauthorized
     end
-    it "已登录获取标签（分页）" do
+    it "已登录获取标签列表（分页）" do
       user = User.create email: '1@163.com'
       user2 = User.create email: '2@163.com'
       11.times do |i|
@@ -25,6 +25,32 @@ RSpec.describe "Api::V1::Tags", type: :request do
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
       expect(json['pager']['count']).to eq 11
+    end
+  end
+
+  describe "获取单个标签" do
+    it "未登录获取标签" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create name: 'tag1', sign: '😄', user_id: user.id
+      get "/api/v1/tags/#{tag.id}"
+      expect(response).to have_http_status :unauthorized
+    end
+    it "已登录获取标签" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create name: 'tag1', sign: '😄', user_id: user.id
+      get "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+      expect(json['resource']['id']).to eq tag.id
+      expect(json['resource']["name"]).to eq tag.name
+      expect(json['resource']["sign"]).to eq tag.sign
+    end
+    it "已登录获取不属于自己的标签" do
+      user = User.create email: '1@163.com'
+      other_user = User.create email: '2@163.com'
+      tag = Tag.create name: 'tag1', sign: '😄', user_id: other_user.id
+      get "/api/v1/tags/#{tag.id}", headers: user.generate_auth_header
+      expect(response).to have_http_status :forbidden
     end
   end
 

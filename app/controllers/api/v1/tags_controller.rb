@@ -1,5 +1,5 @@
 class Api::V1::TagsController < ApplicationController
-  # 获取标签.
+  # 获取标签列表.
   # @return [Object]
   def index
     current_user = User.find request.env["current_user_id"]
@@ -18,6 +18,15 @@ class Api::V1::TagsController < ApplicationController
           .count
       }
     }
+  end
+
+  # 获取单个标签.
+  # @return [Object]
+  def show
+    tag = Tag.find params[:id]
+    return render status: :forbidden, json: { errors: "Invalid JWT" } unless
+      tag.user_id == request.env["current_user_id"]
+    render json: { resource: tag }
   end
 
   # 创建标签.
