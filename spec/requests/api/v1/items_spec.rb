@@ -1,15 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe "Api::V1::Items", type: :request do
-  describe "账目获取（分页）" do
-    it "分页验证（未登录）" do
+  describe "获取账目列表（分页）" do
+    it "分页验证（未登录）获取账目列表" do
       gen_2items_of_diff_users => { item1:, item2: }
       11.times do Item.create item1 end
       5.times do Item.create item2 end
       get '/api/v1/items'
       expect(response).to have_http_status :unauthorized
     end
-    it "分页验证（已登录）" do
+    it "分页验证（已登录）获取账目列表" do
       gen_2items_of_diff_users => { item1:, item2:, user1: }
       11.times do Item.create item1 end
       5.times do Item.create item2 end
@@ -28,7 +28,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'].size).to eq 1
       expect(json['pager']['count']).to eq 11
     end
-    it "按日期筛选" do
+    it "获取账目列表-按日期筛选" do
       gen_common_item_attr => { user: , common_item_attr: }
       itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
       itemObj2 = { **common_item_attr, created_at: Time.now + 1.day }
@@ -49,7 +49,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'][0]['id']).not_to eq item2.id
       expect(json['resources'][0]['id']).not_to eq item3.id
     end
-    it "按日期筛选（边界条件：时区）" do
+    it "获取账目列表-按日期筛选（边界条件：时区）" do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
       item = Item.create common_item_attr
       get '/api/v1/items',
@@ -62,7 +62,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['pager']['count']).to eq 1
       expect(json['resources'][0]['id']).to eq item.id
     end
-    it "按日期筛选（边界条件：开始日期范围未传参完整）" do
+    it "获取账目列表-按日期筛选（边界条件：开始日期范围未传参完整）" do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
       itemObj1 = { **common_item_attr, created_at: Time.now + 1.day }
       itemObj2 = { **common_item_attr, created_at: Time.now - 2.day }
@@ -79,7 +79,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'][0]['id']).to eq item1.id
       expect(json['resources'][0]['id']).not_to eq item2.id
     end
-    it "按日期筛选（边界条件：结束日期范围未传参完整）" do
+    it "获取账目列表-按日期筛选（边界条件：结束日期范围未传参完整）" do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
       itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
       itemObj2 = { **common_item_attr, created_at: Time.now + 2.day }

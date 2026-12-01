@@ -25,8 +25,7 @@ end
 #
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
-  # 类型为request的测试用例引入 RequestTestHelper 模块，可以使用其中的方法 sign_in
-  # 已替换为在 `User` 模型中 `generate_auth_header` 方法
+  # 类型为request的测试用例引入 RequestTestHelper 模块，可以使用其中声明的方法
   config.include RequestTestHelper, type: :request
 
   config.before(:each) do |spec|
