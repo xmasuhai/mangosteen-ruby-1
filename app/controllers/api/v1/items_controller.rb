@@ -48,12 +48,38 @@ class Api::V1::ItemsController < ApplicationController
       .where({ happened_at: params[:happened_at_after]..params[:happened_at_before] })
     hash = Hash.new
     items.each do |item|
-      key = item.happened_at.in_time_zone("Beijing").strftime("%Y-%m-%dT%H:%M:%S+08:00") # .strftime("%F") # .strftime("%Y-%m-%d")
+      key = item
+        .happened_at
+        .in_time_zone("Beijing") # .in_time_zone("Asia/Shanghai")
+        .strftime("%Y-%m-%dT%H:%M:%S+08:00") # .strftime("%F") # .strftime("%Y-%m-%d")
       hash[key] ||= 0
       hash[key] += item.amount
     end
     groups = hash.map do |key, value| { "#{params[:group_by]}": key, "amount": value } end
     groups.sort! { |a, b| a[:happened_at] <=> b[:happened_at] }
+
+    # SQL
+=begin
+    connection = Item.connection
+    group_key = "#{params[:group_by]}"
+    order = group_key == "happened_at" ? "happened_at" : "first_position"
+    groups = JSON.parse(connection.select_value(<<~SQL))
+      SELECT COALESCE(
+        json_agg(json_build_object(#{connection.quote(group_key)}, happened_at, 'amount', amount) ORDER BY #{order}),
+        '[]'::json
+      )
+      FROM (
+        SELECT to_char((happened_at AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM-DD"T"HH24:MI:SS"+08:00"') AS happened_at,
+          SUM(amount) AS amount, MIN(item_position) AS first_position
+        FROM (
+          SELECT filtered_items.*, row_number() OVER () AS item_position
+          FROM (#{items.to_sql}) AS filtered_items
+        ) AS ordered_items
+        GROUP BY 1
+      ) AS grouped_items
+    SQL
+=end
+
     render json: {
       group: groups,
       total: {
