@@ -31,11 +31,11 @@ class Api::V1::ItemsController < ApplicationController
     tags_id = params[:tags_id] || []
     item = Item.new params.permit(:amount, :happened_at, :note, tags_id: [])
     item.user_id = current_user_id
-  return render json: { resource: item } if item.save!
-  # rescue ActiveRecord::RecordInvalid => e
-  #   return render json: { errors: e.record.errors.full_messages }, status: :forbidden unless
-  #     tags_id & all_user_tag_ids == tags_id
-  render json: { errors: item.errors }, status: :unprocessable_content
+  render json: { resource: item } if item.save!
+  rescue ActiveRecord::RecordInvalid => e
+    return render json: { errors: e.record.errors.full_messages },
+      status: :forbidden unless tags_id & all_user_tag_ids == tags_id
+    render json: { errors: item.errors }, status: :unprocessable_content
   end
 
   # TODO: 添加更多方法

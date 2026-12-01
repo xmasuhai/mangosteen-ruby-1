@@ -3,28 +3,19 @@ require 'rails_helper'
 RSpec.describe "Api::V1::Items", type: :request do
   describe "账目获取（分页）" do
     it "分页验证（未登录）" do
-      user1 = User.create email: '1@163.com'
-      user2 = User.create email: '2@163.com'
-      commonItemAttr = { amount: 199, happened_at: Time.now, tags_id: [1], kind: 'expenses' }
-      item1 = { **commonItemAttr, user_id: user1.id }
-      item2 = { **commonItemAttr, user_id: user2.id }
+      gen_2items_of_diff_users => { item1:, item2: }
       11.times do Item.create item1 end
       5.times do Item.create item2 end
       get '/api/v1/items'
       expect(response).to have_http_status :unauthorized
     end
     it "分页验证（已登录）" do
-      user1 = User.create email: '1@163.com'
-      user2 = User.create email: '2@163.com'
-      commonItemAttr = { amount: 199, happened_at: Time.now, tags_id: [1], kind: 'expenses' }
-      item1 = { **commonItemAttr, user_id: user1.id }
-      item2 = { **commonItemAttr, user_id: user2.id }
+      gen_2items_of_diff_users => { item1:, item2:, user1: }
       11.times do Item.create item1 end
       5.times do Item.create item2 end
 
       # 不传 page 参数
       get '/api/v1/items', headers: user1.generate_auth_header
-
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 10
@@ -38,21 +29,19 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['pager']['count']).to eq 11
     end
     it "按日期筛选" do
-      user = User.create email: '1@163.com'
-      commonItemAttr = { amount: 199, happened_at: "2026-01-01",
-        tags_id: [1], kind: 'expenses', user_id: user.id }
-      # item1 = Item.create amount: 100, created_at: Time.new(2026, 1, 2)
-      itemObj1 = { **commonItemAttr, created_at: "2026-01-02" }
-      itemObj2 = { **commonItemAttr, created_at: "2026-02-01" }
-      itemObj3 = { **commonItemAttr, created_at: "2026-02-02" }
+      gen_common_item_attr => { user: , common_item_attr: }
+      itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
+      itemObj2 = { **common_item_attr, created_at: Time.now + 1.day }
+      itemObj3 = { **common_item_attr, created_at: Time.now + 1.month }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
       item3 = Item.create itemObj3
 
-      get '/api/v1/items?created_after=2026-01-01&created_before=2026-02-01',
+      get '/api/v1/items', params: { created_after: Time.now - 2.day, created_before: Time.now + 2.day },
         headers: user.generate_auth_header
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
+
       expect(json['resources'].size).to eq 2
       expect(json['pager']['count']).to eq 3
       expect(json['resources'][0]['id']).to eq item1.id
@@ -61,14 +50,10 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'][0]['id']).not_to eq item3.id
     end
     it "按日期筛选（边界条件：时区）" do
-      user = User.create email: '1@163.com'
-      itemObj = { amount: 199, happened_at: "2026-01-01",
-        tags_id: [1], kind: 'expenses', user_id: user.id, created_at: "2027-01-01" }
-      # item = Item.create amount: 100, created_at: Time.new(2027, 1, 1, 0, 0, 0, "+00:00")
-      # item = Item.create amount: 100, created_at: Time.new(2027, 1, 1, 0, 0, 0, "Z")
-      item = Item.create itemObj
-
-      get '/api/v1/items?created_after=2027-01-01&created_before=2027-01-02',
+      gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
+      item = Item.create common_item_attr
+      get '/api/v1/items',
+        params: { created_after: Time.now - 1.day, created_before: Time.now + 1.day },
         headers: user.generate_auth_header
 
       expect(response).to have_http_status :ok
@@ -78,15 +63,15 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'][0]['id']).to eq item.id
     end
     it "按日期筛选（边界条件：开始日期范围未传参完整）" do
-      user = User.create email: '1@163.com'
-      commonItemAttr = { amount: 199, happened_at: "2026-01-01",
-        tags_id: [1], kind: 'expenses', user_id: user.id }
-      itemObj1 = { **commonItemAttr, created_at: "2027-01-01"}
-      itemObj2 = { **commonItemAttr, created_at: "2026-12-01"}
+      gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
+      itemObj1 = { **common_item_attr, created_at: Time.now + 1.day }
+      itemObj2 = { **common_item_attr, created_at: Time.now - 2.day }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
 
-      get '/api/v1/items?created_after=2027-01-01', headers: user.generate_auth_header
+      get '/api/v1/items',
+        headers: user.generate_auth_header,
+        params: { created_after: Time.now - 1.day }
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
@@ -95,15 +80,15 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resources'][0]['id']).not_to eq item2.id
     end
     it "按日期筛选（边界条件：结束日期范围未传参完整）" do
-      user = User.create email: '1@163.com'
-      commonItemAttr = { amount: 199, happened_at: "2026-01-01",
-        tags_id: [1], kind: 'expenses', user_id: user.id }
-      itemObj1 = { **commonItemAttr, created_at: "2027-01-01"}
-      itemObj2 = { **commonItemAttr, created_at: "2027-02-01"}
+      gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
+      itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
+      itemObj2 = { **common_item_attr, created_at: Time.now + 2.day }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
 
-      get '/api/v1/items?created_before=2027-01-02', headers: user.generate_auth_header
+      get '/api/v1/items',
+        headers: user.generate_auth_header,
+        params: { created_before: Time.now + 1.day }
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
@@ -144,11 +129,14 @@ RSpec.describe "Api::V1::Items", type: :request do
       tag2 = Tag.create name: 'tag2', sign: '🍊', user_id: another_user.id
       post '/api/v1/items',
         headers: user.generate_auth_header,
-        params: { amount: 99, tags_id: [tag1.id, tag2.id],
-          happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
+        params: {
+          amount: 99,
+          tags_id: [tag1.id, tag2.id],
+          happened_at: "2027-01-01T00:00:00+08:00",
+          kind: 'expense'    }
       expect(response).to have_http_status :forbidden
       json = JSON.parse response.body
-      expect(json['errors'][0]).to eq "Tags 不属于当前用户"
+      expect(json["errors"][0]).to eq "Tags 不属于当前用户"
     end
 
     it "登录后创建时必填 amount、tags_id、happened_at" do
