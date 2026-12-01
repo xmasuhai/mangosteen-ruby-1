@@ -151,5 +151,46 @@ RSpec.describe "Api::V1::Items", type: :request do
     end
   end
 
+  describe "统计账目数据" do
+    it "按天分组" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+      happened_at_1 = Time.now - 6.day
+      happened_at_2 = Time.now - 3.day
+      happened_at_3 = Time.now - 2.day
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_1,
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_1,
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_2,
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_2,
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_3,
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_3,
+        user_id: user.id, tags_id: [tag.id]
+
+      get '/api/v1/items/summary',
+        headers: user.generate_auth_header,
+        params: {
+          kind: 'expenses',
+          group_by: 'happened_at',
+          happened_after: Time.now - 7.day,
+          happened_before: Time.now + 1.day
+        }
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+      expect(json['group'].size).to eq 3
+      expect(json['group'][0]['happened_at']).to eq happened_at_1.iso8601
+      expect(json['group'][0]['amount']).to eq 300
+      expect(json['group'][1]['happened_at']).to eq happened_at_2.iso8601
+      expect(json['group'][1]['amount']).to eq 300
+      expect(json['group'][2]['happened_at']).to eq happened_at_3.iso8601
+      expect(json['group'][2]['amount']).to eq 300
+      expect(json['total']['amount']).to eq 900
+    end
+  end
+
   # TODO: 添加更多测试用例
 end

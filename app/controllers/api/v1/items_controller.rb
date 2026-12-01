@@ -38,5 +38,29 @@ class Api::V1::ItemsController < ApplicationController
     render json: { errors: item.errors }, status: :unprocessable_content
   end
 
+  # 账目统计.
+  # @return [Object]
+  def summary
+    current_user_id = request.env["current_user_id"]
+    items = Item
+      .where(user_id: current_user_id)
+      .where(kind: params[:kind])
+      .where({ happened_at: params[:happened_at_after]..params[:happened_at_before] })
+    hash = Hash.new
+    items.each do |item|
+      key = item.happened_at.in_time_zone("Beijing").strftime("%Y-%m-%dT%H:%M:%S+08:00") # .strftime("%F") # .strftime("%Y-%m-%d")
+      hash[key] ||= 0
+      hash[key] += item.amount
+    end
+    groups = hash.map do |key, value| { "#{params[:group_by]}": key, "amount": value } end
+    groups.sort! { |a, b| a[:happened_at] <=> b[:happened_at] }
+    render json: {
+      group: groups,
+      total: {
+        amount: items.sum(:amount)
+      }
+    }
+  end
+
   # TODO: 添加更多方法
 end

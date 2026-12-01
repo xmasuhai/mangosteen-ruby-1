@@ -8,7 +8,11 @@ Rails.application.routes.draw do
       resources :validation_codes, only: [ :create ]
       resource :session, only: [ :create, :destroy ]
       resource :me, only: [ :show ]
-      resources :items, exclude: [ :put ]
+      resources :items, exclude: [ :put ] do
+        collection do
+          get :summary
+        end
+      end
       resources :tags, exclude: [ :put ]
     end
   end
