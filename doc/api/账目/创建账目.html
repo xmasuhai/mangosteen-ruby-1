@@ -130,19 +130,11 @@ table th, table td {
                 </td>
               </tr>
               <tr>
-                <td>
-                    <span class="name">note</span>
-                </td>
-                <td>
-                  <span class="description">备注</span>
-                </td>
-              </tr>
-              <tr>
                 <td class="required">
-                    <span class="name">tags_id</span>
+                    <span class="name">kind</span>
                 </td>
                 <td>
-                  <span class="description">标签 ID 数组</span>
+                  <span class="description">类型（expenses: 支出，incomes: 收入）</span>
                 </td>
               </tr>
               <tr>
@@ -151,6 +143,22 @@ table th, table td {
                 </td>
                 <td>
                   <span class="description">发生时间</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="required">
+                    <span class="name">tags_id</span>
+                </td>
+                <td>
+                  <span class="description">标签列表（ID 数组）</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">note</span>
+                </td>
+                <td>
+                  <span class="description">备注</span>
                 </td>
               </tr>
             </tbody>
@@ -183,26 +191,10 @@ table th, table td {
               </tr>
               <tr>
                 <td>
-                    <span class="name">resource[note]</span>
+                    <span class="name">resource[kind]</span>
                 </td>
                 <td>
-                  <span class="description">备注</span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                    <span class="name">resource[tags_id]</span>
-                </td>
-                <td>
-                  <span class="description">标签 ID 数组</span>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                    <span class="name">resource[user_id]</span>
-                </td>
-                <td>
-                  <span class="description">用户 ID</span>
+                  <span class="description">类型（expenses: 支出，incomes: 收入）</span>
                 </td>
               </tr>
               <tr>
@@ -215,10 +207,18 @@ table th, table td {
               </tr>
               <tr>
                 <td>
-                    <span class="name">resource[deleted_at]</span>
+                    <span class="name">resource[tags_id]</span>
                 </td>
                 <td>
-                  <span class="description">删除时间</span>
+                  <span class="description">标签列表（ID 数组）</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">resource[note]</span>
+                </td>
+                <td>
+                  <span class="description">备注</span>
                 </td>
               </tr>
             </tbody>
@@ -227,7 +227,7 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo0ODUsImVtYWlsIjoiMUAxNjMuY29tIiwiZXhwIjoxNzk2MDUwNzg3fQ.7NRIxDVBMHtfXjaV3NhlO5T44B5QsxYTaTUkClKPD5k
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo0MzksImVtYWlsIjoiMUAxNjMuY29tIiwiZXhwIjoxNzk2MTIxODU4fQ.XXP1e1alX7sHNSViAeeWJW_xnI7ZH3C3qvPK3uww4nE
 Accept: application/json
 Content-Type: application/json
 Host: example.org
@@ -238,7 +238,7 @@ Cookie: </pre>
 
 
             <h4>Body</h4>
-            <pre class="request body">{"amount":100,"note":"一条备注","tags_id":[1081],"happened_at":"2026-11-30T20:59:47.219+08:00"}</pre>
+            <pre class="request body">{"amount":9100,"kind":"expenses","happened_at":"2026-12-01T16:44:18.592+08:00","tags_id":[320,321],"note":"一条备注"}</pre>
 
 
             <h3>Response</h3>
@@ -250,26 +250,28 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;45227a9f0f8ba5e7bf889ee296d144d8&quot;
+etag: W/&quot;83b2558453249d0b8e6d0ab1a24c4a9f&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: e1142cd8-67cb-49bf-9504-55f9370da091
-x-runtime: 0.003059
-content-length: 210</pre>
+x-request-id: 8b503f44-7ee3-4100-afda-437102ddcfd8
+x-runtime: 0.004009
+content-length: 232</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
               <h4>Body</h4>
               <pre class="response body">{
   &quot;resource&quot;: {
-    &quot;id&quot;: 693,
-    &quot;user_id&quot;: 485,
-    &quot;amount&quot;: 100,
+    &quot;id&quot;: 793,
+    &quot;user_id&quot;: 439,
+    &quot;amount&quot;: 9100,
     &quot;note&quot;: &quot;一条备注&quot;,
     &quot;tags_id&quot;: [
-      1081
+      320,
+      321
     ],
-    &quot;happened_at&quot;: &quot;2026-11-30T12:59:47.219Z&quot;,
-    &quot;created_at&quot;: &quot;2026-11-30T12:59:47.221Z&quot;,
-    &quot;updated_at&quot;: &quot;2026-11-30T12:59:47.221Z&quot;
+    &quot;happened_at&quot;: &quot;2026-12-01T08:44:18.592Z&quot;,
+    &quot;created_at&quot;: &quot;2026-12-01T08:44:18.601Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-01T08:44:18.601Z&quot;,
+    &quot;kind&quot;: &quot;expenses&quot;
   }
 }</pre>
       </div>
