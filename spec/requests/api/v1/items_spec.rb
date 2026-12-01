@@ -148,10 +148,6 @@ RSpec.describe "Api::V1::Items", type: :request do
           happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
       expect(response).to have_http_status :forbidden
       json = JSON.parse response.body
-      p("登录后创建其他用户标签的账目_______________________")
-      p "json"
-      p json
-      p("_______________________登录后创建其他用户标签的账目")
       expect(json['errors'][0]).to eq "Tags 不属于当前用户"
     end
 
