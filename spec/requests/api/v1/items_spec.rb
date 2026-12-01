@@ -123,7 +123,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect {
         post '/api/v1/items',
           headers: user.generate_auth_header,
-          params: { amount: 99, tags_id: [1, 2], happened_at: Time.now, kind: 'expense' }
+          params: { amount: 99, tags_id: [1, 2], happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
       }.to change { Item.count }.by 1
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
@@ -131,6 +131,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['resource']['amount']).to eq 99
       expect(json['resource']['user_id']).to eq user.id
       expect(json['resource']['tags_id']).to eq [1, 2]
+      expect(json['resource']['happened_at']).to eq "2026-12-31T16:00:00.000Z"
     end
 
     it "登录后创建时必填 amount、tags_id、happened_at" do
