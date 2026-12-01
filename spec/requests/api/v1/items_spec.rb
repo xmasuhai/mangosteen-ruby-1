@@ -120,25 +120,45 @@ RSpec.describe "Api::V1::Items", type: :request do
 
     it "登录后创建" do
       user = User.create email: '1@163.com'
+      tag1 = Tag.create name: 'tag1', sign: '🍎', user_id: user.id
+      tag2 = Tag.create name: 'tag2', sign: '🍊', user_id: user.id
       expect {
         post '/api/v1/items',
           headers: user.generate_auth_header,
-          params: { amount: 99, tags_id: [1, 2], happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
+          params: { amount: 99, tags_id: [tag1.id, tag2.id],
+            happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
       }.to change { Item.count }.by 1
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resource']['id']).to be_an(Numeric)
       expect(json['resource']['amount']).to eq 99
       expect(json['resource']['user_id']).to eq user.id
-      expect(json['resource']['tags_id']).to eq [1, 2]
+      expect(json['resource']['tags_id']).to eq [tag1.id, tag2.id]
       expect(json['resource']['happened_at']).to eq "2026-12-31T16:00:00.000Z"
+    end
+
+    it "登录后创建其他用户标签的账目" do
+      user = User.create email: '1@163.com'
+      another_user = User.create email: '2@163.com'
+      tag1 = Tag.create name: 'tag1', sign: '🍎', user_id: user.id
+      tag2 = Tag.create name: 'tag2', sign: '🍊', user_id: another_user.id
+      post '/api/v1/items',
+        headers: user.generate_auth_header,
+        params: { amount: 99, tags_id: [tag1.id, tag2.id],
+          happened_at: "2027-01-01T00:00:00+08:00", kind: 'expense' }
+      expect(response).to have_http_status :forbidden
+      json = JSON.parse response.body
+      p("登录后创建其他用户标签的账目_______________________")
+      p "json"
+      p json
+      p("_______________________登录后创建其他用户标签的账目")
+      expect(json['errors'][0]).to eq "Tags 不属于当前用户"
     end
 
     it "登录后创建时必填 amount、tags_id、happened_at" do
       user = User.create email: '1@163.com'
       post '/api/v1/items',
-        headers: user.generate_auth_header,
-        params: {}
+        headers: user.generate_auth_header, params: {}
       expect(response).to have_http_status :unprocessable_content # 422
       json = JSON.parse response.body
       expect(json['errors']['amount'][0]).to eq "can't be blank"
