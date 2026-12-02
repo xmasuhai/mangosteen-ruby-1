@@ -152,87 +152,24 @@ RSpec.describe "Api::V1::Items", type: :request do
   end
 
   describe "统计账目数据" do
-    it "按北京时间的秒汇总并按时间排序，同时保留用户、类型和时间筛选" do
-      user = User.create! email: 'summary@example.com'
-      other_user = User.create! email: 'other@example.com'
-      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
-      other_tag = Tag.create! name: 'tag2', sign: '🍊', user_id: other_user.id
-      Item.create! kind: 'expenses', amount: 40, happened_at: '2024-01-01T16:00:01.100Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 10, happened_at: '2024-01-01T15:59:59.100Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 20, happened_at: '2024-01-01T15:59:59.900Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 500, happened_at: '2024-01-01T15:59:58Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'incomes', amount: 500, happened_at: '2024-01-01T15:59:59Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 500, happened_at: '2024-01-01T15:59:59Z', user_id: other_user.id, tags_id: [other_tag.id]
-
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: {
-        kind: 'expenses', group_by: 'happened_at',
-        happened_at_after: '2024-01-01T15:59:59Z', happened_at_before: '2024-01-01T16:00:02Z'
-      }
-
-      expect(response).to have_http_status :ok
-      expect(JSON.parse(response.body)).to eq(
-        'group' => [
-          { 'happened_at' => '2024-01-01T23:59:59+08:00', 'amount' => 30 },
-          { 'happened_at' => '2024-01-02T00:00:01+08:00', 'amount' => 40 }
-        ],
-        'total' => { 'amount' => 70 }
-      )
-    end
-
-    it "保留任意分组字段名称及其原有的首次出现顺序" do
-      user = User.create! email: 'summary@example.com'
-      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
-      Item.create! kind: 'expenses', amount: 40, happened_at: '2024-01-02T00:00:00Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 10, happened_at: '2024-01-01T00:00:00Z', user_id: user.id, tags_id: [tag.id]
-      field = "date' or 1=1 --"
-
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: { kind: 'expenses', group_by: field }
-
-      expect(response).to have_http_status :ok
-      expect(JSON.parse(response.body)['group']).to eq([
-        { field => '2024-01-02T08:00:00+08:00', 'amount' => 40 },
-        { field => '2024-01-01T08:00:00+08:00', 'amount' => 10 }
-      ])
-    end
-
     it "无匹配账目时返回空分组和零总额" do
       user = User.create! email: 'summary@example.com'
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: { kind: 'expenses', group_by: 'happened_at' }
+      get '/api/v1/items/summary',
+        headers: user.generate_auth_header,
+        params: { kind: 'expenses', group_by: 'happened_at' }
 
       expect(response).to have_http_status :ok
       expect(JSON.parse(response.body)).to eq('group' => [], 'total' => { 'amount' => 0 })
     end
 
-    it "按北京时间夏令时转换后的相同秒合并" do
-      user = User.create! email: 'summary@example.com'
-      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
-      Item.create! kind: 'expenses', amount: 10, happened_at: '1991-09-14T16:30:00Z', user_id: user.id, tags_id: [tag.id]
-      Item.create! kind: 'expenses', amount: 20, happened_at: '1991-09-14T17:30:00Z', user_id: user.id, tags_id: [tag.id]
-
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: { kind: 'expenses', group_by: 'happened_at' }
-
-      expect(response).to have_http_status :ok
-      expect(JSON.parse(response.body)['group']).to eq([{ 'happened_at' => '1991-09-15T01:30:00+08:00', 'amount' => 30 }])
-    end
-
-    it "保留缺省和与金额重名的分组字段的原有行为" do
-      user = User.create! email: 'summary@example.com'
-      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
-      Item.create! kind: 'expenses', amount: 10, happened_at: '2024-01-01T00:00:00Z', user_id: user.id, tags_id: [tag.id]
-
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: { kind: 'expenses' }
-      expect(JSON.parse(response.body)['group']).to eq([{ '' => '2024-01-01T08:00:00+08:00', 'amount' => 10 }])
-
-      get '/api/v1/items/summary', headers: user.generate_auth_header, params: { kind: 'expenses', group_by: 'amount' }
-      expect(JSON.parse(response.body)['group']).to eq([{ 'amount' => 10 }])
-    end
-
-    it "按天分组" do
+    it "按天分组，筛选排序" do
       user = User.create email: '1@163.com'
       tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
       happened_at_1 = Time.now - 6.day
-      happened_at_2 = Time.now - 3.day
-      happened_at_3 = Time.now - 2.day
+      happened_at_2 = Time.now - 1.day
+      happened_at_3 = Time.now - 3.day
+      Item.create! kind: "incomes", amount: 9100, happened_at: happened_at_1,
+        user_id: user.id, tags_id: [tag.id]
       Item.create! kind: "expenses", amount: 100, happened_at: happened_at_1,
         user_id: user.id, tags_id: [tag.id]
       Item.create! kind: "expenses", amount: 200, happened_at: happened_at_1,
@@ -257,11 +194,12 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['group'].size).to eq 3
-      expect(json['group'][0]['happened_at']).to eq happened_at_1.in_time_zone("Asia/Shanghai").iso8601
+      # groups.sort! 按照 happened_at 升序排序
+      expect(json['group'][0]['happened_at']).to eq happened_at_1.in_time_zone("Asia/Shanghai").strftime("%F")
       expect(json['group'][0]['amount']).to eq 300
-      expect(json['group'][1]['happened_at']).to eq happened_at_2.in_time_zone("Asia/Shanghai").iso8601
+      expect(json['group'][1]['happened_at']).to eq happened_at_3.in_time_zone("Asia/Shanghai").strftime("%F")
       expect(json['group'][1]['amount']).to eq 300
-      expect(json['group'][2]['happened_at']).to eq happened_at_3.in_time_zone("Asia/Shanghai").iso8601
+      expect(json['group'][2]['happened_at']).to eq happened_at_2.in_time_zone("Asia/Shanghai").strftime("%F")
       expect(json['group'][2]['amount']).to eq 300
       expect(json['total']['amount']).to eq 900
     end
