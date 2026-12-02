@@ -48,39 +48,30 @@ class Api::V1::ItemsController < ApplicationController
       .where({ happened_at: params[:happened_at_after]..params[:happened_at_before] })
     hash = Hash.new
     items.each do |item|
-      key = item
-        &.happened_at
-        &.in_time_zone("Beijing") # .in_time_zone("Asia/Shanghai")
-        # .strftime("%Y-%m-%dT%H:%M:%S+08:00")
-        &.strftime("%F") # 等价于 .strftime("%Y-%m-%d")
-      hash[key] ||= 0
-      hash[key] += item.amount
+      if params[:group_by] == "happened_at"
+        key = item
+          &.happened_at
+          &.in_time_zone("Beijing") # .in_time_zone("Asia/Shanghai")
+          # .strftime("%Y-%m-%dT%H:%M:%S+08:00")
+          &.strftime("%F") # 等价于 .strftime("%Y-%m-%d")
+        hash[key] ||= 0
+        hash[key] += item.amount
+      # 注意分组字段为单数，区分于 items 属性 tags_id
+      elsif params[:group_by] == "tag_id"
+        item.tags_id.each do |tag_id|
+          key = tag_id
+          hash[key] ||= 0
+          hash[key] += item.amount
+        end
+      end
     end
+    sort_method = {
+      "happened_at" => ->(a, b) { a[:happened_at] <=> b[:happened_at] },
+      "tag_id" => ->(a, b) { b[:amount] <=> a[:amount] }
+    }
     groups = hash
-      .map { |key, value| { "happened_at": key, "amount": value } }
-      .sort { |a, b| a[:happened_at] <=> b[:happened_at] }
-
-# SQL
-=begin
-    connection = Item.connection
-    group_key = "#{params[:group_by]}"
-    order = group_key == "happened_at" ? "happened_at" : "first_position"
-    groups = JSON.parse(connection.select_value(<<~SQL))
-      SELECT COALESCE(
-        json_agg(json_build_object(#{connection.quote(group_key)}, happened_at, 'amount', amount) ORDER BY #{order}),
-        '[]'::json
-      )
-      FROM (
-        SELECT to_char((happened_at AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM-DD"T"HH24:MI:SS"+08:00"') AS happened_at,
-          SUM(amount) AS amount, MIN(item_position) AS first_position
-        FROM (
-          SELECT filtered_items.*, row_number() OVER () AS item_position
-          FROM (#{items.to_sql}) AS filtered_items
-        ) AS ordered_items
-        GROUP BY 1
-      ) AS grouped_items
-    SQL
-=end
+      .map { |key, value| { "#{params[:group_by]}": key, "amount": value } }
+      .sort(&sort_method[params[:group_by]])
 
     render json: {
       group: groups,

@@ -203,6 +203,39 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['group'][2]['amount']).to eq 300
       expect(json['total']['amount']).to eq 900
     end
+
+    it "按标签ID分组，筛选排序" do
+      user = User.create email: '1@163.com'
+      tag1 = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+      tag2 = Tag.create! name: 'tag2', sign: '🍊', user_id: user.id
+      tag3 = Tag.create! name: 'tag3', sign: '🍌', user_id: user.id
+      Item.create! kind: "expenses", amount: 100, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag1.id, tag2.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag2.id, tag3.id]
+      Item.create! kind: "expenses", amount: 300, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag3.id, tag1.id]
+      # total amount tag1 400, tag2 300, tag3 500
+      # order by amount desc: tag3, tag1, tag2
+      get '/api/v1/items/summary',
+        headers: user.generate_auth_header,
+        params: {
+          kind: 'expenses',
+          group_by: 'tag_id',
+          happened_after: Time.now - 1.day,
+          happened_before: Time.now + 1.day
+        }
+        expect(response).to have_http_status :ok
+        json = JSON.parse response.body
+        expect(json['group'].size).to eq 3
+        expect(json['group'][0]['tag_id']).to eq tag3.id
+        expect(json['group'][0]['amount']).to eq 500
+        expect(json['group'][1]['tag_id']).to eq tag1.id
+        expect(json['group'][1]['amount']).to eq 400
+        expect(json['group'][2]['tag_id']).to eq tag2.id
+        expect(json['group'][2]['amount']).to eq 300
+        expect(json['total']['amount']).to eq 600
+    end
   end
 
   # TODO: 添加更多测试用例
