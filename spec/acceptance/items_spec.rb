@@ -84,7 +84,7 @@ resource "账目" do
     parameter :happened_after, "起始时间（筛选条件）", required: true
     parameter :happened_before, "结束时间（筛选条件）", required: true
     parameter :kind, "账目类型（可选值：expenses, incomes）", required: true, enum: ["expenses", "incomes"]
-    parameter :group_by, "分组依据（可选值：tag_id, kind）", required: true, enum: ["tag_id", "kind"]
+    parameter :group_by, "分组依据（可选值：tag_id, happened_at", required: true, enum: ["tag_id", "happened_at"]
     response_field :groups, "分组信息列表"
     response_field :total, "总金额（单位：分）"
     let(:happened_after) { (Time.now - 10.day)&.strftime("%F") }

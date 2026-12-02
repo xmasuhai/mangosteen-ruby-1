@@ -150,7 +150,7 @@ table th, table td {
                     <span class="name">group_by</span>
                 </td>
                 <td>
-                  <span class="description">分组依据（可选值：tag_id, kind）</span>
+                  <span class="description">分组依据（可选值：tag_id, happened_at</span>
                 </td>
               </tr>
             </tbody>
@@ -187,7 +187,7 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxMjY0LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5NjIwNTg5Mn0.3jr_tuCtUTC5E9oAlDLzHtRGuYBVy4MyDIVpXc3p0hA
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxMjc2LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5NjIwNjQ5OH0.5oS-h-W-MyS8FL1Sz2UcXJ3zsq0v1IE74PbXajdMH9k
 Accept: application/json
 Content-Type: application/json
 Host: example.org
@@ -213,10 +213,10 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;eda7c41e96f7b80b8f8d8d50dc1ed878&quot;
+etag: W/&quot;bf854f95c6b31583a8e8c9f28c07527e&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: a4c34516-74f8-4849-a801-22c289e30c10
-x-runtime: 0.002416
+x-request-id: e91d9580-6752-4b1d-9c5b-17520e7ee440
+x-runtime: 0.002451
 content-length: 111</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
@@ -224,15 +224,15 @@ content-length: 111</pre>
               <pre class="response body">{
   &quot;groups&quot;: [
     {
-      &quot;tag_id&quot;: 1479,
+      &quot;tag_id&quot;: 1505,
       &quot;amount&quot;: 500
     },
     {
-      &quot;tag_id&quot;: 1477,
+      &quot;tag_id&quot;: 1503,
       &quot;amount&quot;: 400
     },
     {
-      &quot;tag_id&quot;: 1478,
+      &quot;tag_id&quot;: 1504,
       &quot;amount&quot;: 300
     }
   ],
