@@ -159,7 +159,7 @@ RSpec.describe "Api::V1::Items", type: :request do
         params: { kind: 'expenses', group_by: 'happened_at' }
 
       expect(response).to have_http_status :ok
-      expect(JSON.parse(response.body)).to eq('group' => [], 'total' => { 'amount' => 0 })
+      expect(JSON.parse(response.body)).to eq('groups' => [], 'total' => 0 )
     end
 
     it "按天分组，筛选排序" do
@@ -193,15 +193,15 @@ RSpec.describe "Api::V1::Items", type: :request do
         }
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
-      expect(json['group'].size).to eq 3
+      expect(json['groups'].size).to eq 3
       # groups.sort! 按照 happened_at 升序排序
-      expect(json['group'][0]['happened_at']).to eq happened_at_1&.in_time_zone("Asia/Shanghai")&.strftime("%F")
-      expect(json['group'][0]['amount']).to eq 300
-      expect(json['group'][1]['happened_at']).to eq happened_at_3&.in_time_zone("Asia/Shanghai")&.strftime("%F")
-      expect(json['group'][1]['amount']).to eq 300
-      expect(json['group'][2]['happened_at']).to eq happened_at_2&.in_time_zone("Asia/Shanghai")&.strftime("%F")
-      expect(json['group'][2]['amount']).to eq 300
-      expect(json['total']['amount']).to eq 900
+      expect(json['groups'][0]['happened_at']).to eq happened_at_1&.in_time_zone("Asia/Shanghai")&.strftime("%F")
+      expect(json['groups'][0]['amount']).to eq 300
+      expect(json['groups'][1]['happened_at']).to eq happened_at_3&.in_time_zone("Asia/Shanghai")&.strftime("%F")
+      expect(json['groups'][1]['amount']).to eq 300
+      expect(json['groups'][2]['happened_at']).to eq happened_at_2&.in_time_zone("Asia/Shanghai")&.strftime("%F")
+      expect(json['groups'][2]['amount']).to eq 300
+      expect(json['total']).to eq 900
     end
 
     it "按标签ID分组，筛选排序" do
@@ -209,6 +209,8 @@ RSpec.describe "Api::V1::Items", type: :request do
       tag1 = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
       tag2 = Tag.create! name: 'tag2', sign: '🍊', user_id: user.id
       tag3 = Tag.create! name: 'tag3', sign: '🍌', user_id: user.id
+      Item.create! kind: "incomes", amount: 9100, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag1.id, tag2.id]
       Item.create! kind: "expenses", amount: 100, happened_at: Time.now&.strftime("%F"),
         user_id: user.id, tags_id: [tag1.id, tag2.id]
       Item.create! kind: "expenses", amount: 200, happened_at: Time.now&.strftime("%F"),
@@ -227,14 +229,14 @@ RSpec.describe "Api::V1::Items", type: :request do
         }
         expect(response).to have_http_status :ok
         json = JSON.parse response.body
-        expect(json['group'].size).to eq 3
-        expect(json['group'][0]['tag_id']).to eq tag3.id
-        expect(json['group'][0]['amount']).to eq 500
-        expect(json['group'][1]['tag_id']).to eq tag1.id
-        expect(json['group'][1]['amount']).to eq 400
-        expect(json['group'][2]['tag_id']).to eq tag2.id
-        expect(json['group'][2]['amount']).to eq 300
-        expect(json['total']['amount']).to eq 600
+        expect(json['groups'].size).to eq 3
+        expect(json['groups'][0]['tag_id']).to eq tag3.id
+        expect(json['groups'][0]['amount']).to eq 500
+        expect(json['groups'][1]['tag_id']).to eq tag1.id
+        expect(json['groups'][1]['amount']).to eq 400
+        expect(json['groups'][2]['tag_id']).to eq tag2.id
+        expect(json['groups'][2]['amount']).to eq 300
+        expect(json['total']).to eq 600
     end
   end
 

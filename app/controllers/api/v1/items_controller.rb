@@ -74,10 +74,8 @@ class Api::V1::ItemsController < ApplicationController
       .sort(&sort_method[params[:group_by]])
 
     render json: {
-      group: groups,
-      total: {
-        amount: items.sum(:amount)
-      }
+      groups:,
+      total: items.sum(:amount)
     }
   end
 
