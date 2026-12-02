@@ -37,6 +37,10 @@
 .idea
 .vscode
 
+# git
+.github
+!.github/workflows
+
 # ai
 .ai
 .junie
