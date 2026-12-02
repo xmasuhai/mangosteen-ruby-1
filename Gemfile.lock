@@ -281,6 +281,7 @@ GEM
       rubocop-performance (>= 1.24)
       rubocop-rails (>= 2.30)
     ruby-progressbar (1.13.0)
+    rufo (0.18.2)
     securerandom (0.4.1)
     stringio (3.2.0)
     thor (1.5.0)
@@ -320,6 +321,7 @@ DEPENDENCIES
   rspec_api_documentation!
   rubocop
   rubocop-rails-omakase
+  rufo
   typeprof
   tzinfo-data
 
