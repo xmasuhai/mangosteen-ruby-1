@@ -1,6 +1,9 @@
 # An .aiignore file follows the same syntax as a .gitignore file.
 # .gitignore documentation: https://git-scm.com/docs/gitignore
 
+# Ignore bundler config.
+.bundle/
+
 # Ignore all environment files (except templates).
 /.env*
 !/.env*.erb
@@ -19,12 +22,20 @@ build/
 out/
 tmp/
 
+# ai
+.ai
+.junie
+.ai
+.junie
+.agents
+.claude
+.codex
+.cursor
+.gemini
+
 # plugin
 # .file
-.ai
-.bundle/
 .gem_rbs_collection/
-.junie/
 .ruby-lsp/
 .rubymate/
 

@@ -36,9 +36,17 @@
 # IDE
 .idea
 .vscode
-# plugin
+
+# ai
 .ai
 .junie
+.agents
+.claude
+.codex
+.cursor
+.gemini
+
+# plugin
 .rubymate
 .ruby-lsp
 
