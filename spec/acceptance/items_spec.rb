@@ -80,5 +80,78 @@ resource "账目" do
     end
   end
 
+  get "/api/v1/items/summary" do
+    parameter :happened_after, "起始时间（筛选条件）", required: true
+    parameter :happened_before, "结束时间（筛选条件）", required: true
+    parameter :kind, "账目类型（可选值：expenses, incomes）", required: true, enum: ["expenses", "incomes"]
+    parameter :group_by, "分组依据（可选值：tag_id, kind）", required: true, enum: ["tag_id", "kind"]
+    response_field :groups, "分组信息列表"
+    response_field :total, "总金额（单位：分）"
+    let(:happened_after) { (Time.now - 10.day)&.strftime("%F") }
+    let(:happened_before) { (Time.now + 10.day)&.strftime("%F") }
+    let(:kind) { "expenses" }
+
+    # let(:group_by) { "happened_at" }
+    example "统计信息（按 happened_at 分组）" do
+      user = current_user
+      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+      happened_at_1 = Time.now - 6.day
+      happened_at_2 = Time.now - 1.day
+      happened_at_3 = Time.now - 3.day
+      Item.create! kind: "incomes", amount: 9100, happened_at: happened_at_1&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_1&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_1&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_2&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_2&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: happened_at_3&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: happened_at_3&.strftime("%F"),
+        user_id: user.id, tags_id: [tag.id]
+      do_request group_by: "happened_at"
+      expect(status).to eq Rack::Utils.status_code(:ok)
+      json = JSON.parse response_body
+      expect(json["groups"].size).to eq 3
+      expect(json["groups"][0]["happened_at"]).to eq happened_at_1&.strftime("%F")
+      expect(json["groups"][0]["amount"]).to eq 300
+      expect(json["groups"][1]["happened_at"]).to eq happened_at_3&.strftime("%F")
+      expect(json["groups"][1]["amount"]).to eq 300
+      expect(json["groups"][2]["happened_at"]).to eq happened_at_2&.strftime("%F")
+      expect(json["groups"][2]["amount"]).to eq 300
+      expect(json["total"]).to eq 900
+    end
+
+    # let(:group_by) { "tag_id" }
+    example "统计信息（按 tag_id 分组）" do
+      user = current_user
+      tag1 = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+      tag2 = Tag.create! name: 'tag2', sign: '🍊', user_id: user.id
+      tag3 = Tag.create! name: 'tag3', sign: '🍌', user_id: user.id
+      Item.create! kind: "incomes", amount: 9100, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag1.id, tag2.id]
+      Item.create! kind: "expenses", amount: 100, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag1.id, tag2.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag2.id, tag3.id]
+      Item.create! kind: "expenses", amount: 300, happened_at: Time.now&.strftime("%F"),
+        user_id: user.id, tags_id: [tag3.id, tag1.id]
+      do_request group_by: "tag_id"
+      expect(status).to eq Rack::Utils.status_code(:ok)
+      json = JSON.parse response_body
+      expect(json["groups"].size).to eq 3
+      expect(json['groups'][0]['tag_id']).to eq tag3.id
+      expect(json['groups'][0]['amount']).to eq 500
+      expect(json['groups'][1]['tag_id']).to eq tag1.id
+      expect(json['groups'][1]['amount']).to eq 400
+      expect(json['groups'][2]['tag_id']).to eq tag2.id
+      expect(json['groups'][2]['amount']).to eq 300
+      expect(json["total"]).to eq 600
+    end
+  end
+
   # TODO: 其他接口的测试
 end
