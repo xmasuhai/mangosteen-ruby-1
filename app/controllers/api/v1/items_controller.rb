@@ -49,22 +49,16 @@ class Api::V1::ItemsController < ApplicationController
     hash = Hash.new
     items.each do |item|
       key = item
-        .happened_at
-        .in_time_zone("Beijing") # .in_time_zone("Asia/Shanghai")
+        &.happened_at
+        &.in_time_zone("Beijing") # .in_time_zone("Asia/Shanghai")
         # .strftime("%Y-%m-%dT%H:%M:%S+08:00")
-        .strftime("%F") # 等价于 .strftime("%Y-%m-%d")
+        &.strftime("%F") # 等价于 .strftime("%Y-%m-%d")
       hash[key] ||= 0
       hash[key] += item.amount
     end
-    groups = hash.map do |key, value| { "happened_at": key, "amount": value } end
-    groups.sort! { |a, b| a[:happened_at] <=> b[:happened_at] }
-
-    p("summary_______________________")
-    p "hash"
-    p hash
-    p "groups"
-    p groups
-    p("_______________________summary")
+    groups = hash
+      .map { |key, value| { "happened_at": key, "amount": value } }
+      .sort { |a, b| a[:happened_at] <=> b[:happened_at] }
 
 # SQL
 =begin

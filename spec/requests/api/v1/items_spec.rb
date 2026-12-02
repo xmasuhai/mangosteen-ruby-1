@@ -195,11 +195,11 @@ RSpec.describe "Api::V1::Items", type: :request do
       json = JSON.parse response.body
       expect(json['group'].size).to eq 3
       # groups.sort! 按照 happened_at 升序排序
-      expect(json['group'][0]['happened_at']).to eq happened_at_1.in_time_zone("Asia/Shanghai").strftime("%F")
+      expect(json['group'][0]['happened_at']).to eq happened_at_1&.in_time_zone("Asia/Shanghai")&.strftime("%F")
       expect(json['group'][0]['amount']).to eq 300
-      expect(json['group'][1]['happened_at']).to eq happened_at_3.in_time_zone("Asia/Shanghai").strftime("%F")
+      expect(json['group'][1]['happened_at']).to eq happened_at_3&.in_time_zone("Asia/Shanghai")&.strftime("%F")
       expect(json['group'][1]['amount']).to eq 300
-      expect(json['group'][2]['happened_at']).to eq happened_at_2.in_time_zone("Asia/Shanghai").strftime("%F")
+      expect(json['group'][2]['happened_at']).to eq happened_at_2&.in_time_zone("Asia/Shanghai")&.strftime("%F")
       expect(json['group'][2]['amount']).to eq 300
       expect(json['total']['amount']).to eq 900
     end
