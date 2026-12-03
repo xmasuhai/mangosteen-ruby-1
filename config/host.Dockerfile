@@ -4,7 +4,7 @@ ENV RAILS_ENV=production
 
 # RUN bundle config mirror.https://rubygems.org "https://mirrors.ustc.edu.cn/rubygems/"
 RUN bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
-
+RUN gem install bundler:2.4.19
 RUN gem --version
 RUN bundle --version
 
