@@ -59,13 +59,14 @@ if [ "$(docker ps -aq -f name=^mangosteen-prod-1$)" ]; then
 fi
 
 title 'docker run'
-docker run -d -p 3000:3000 \
-          --network=network1 \
-          --name=$container_name \
-          -e DB_HOST=$DB_HOST \
-          -e DB_PASSWORD=$DB_PASSWORD \
-          -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
-          mangosteen:$version
+docker run -d -p 3000:3000 --network=network1 --name=$container_name -e DB_HOST=$DB_HOST -e DB_PASSWORD=$DB_PASSWORD -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY mangosteen:$version
+# docker run -d -p 3000:3000 \
+#           --network=network1 \
+#           --name=$container_name \
+#           -e DB_HOST=$DB_HOST \
+#           -e DB_PASSWORD=$DB_PASSWORD \
+#           -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
+#           mangosteen:$version
 
 echo
 echo "是否要更新数据库？[y/N]"
