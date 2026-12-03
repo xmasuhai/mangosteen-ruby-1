@@ -1,12 +1,12 @@
-FROM ruby:3.1.2
+FROM ruby:3.2.11
 
 ENV RAILS_ENV=production
 
-# 2. 提前升级镜像中的 bundler 版本，使其与你的 Gemfile.lock (2.3.7) 一致
-# RUN gem install bundler:2.3.7
-RUN bundle --version
-# RUN bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
 # RUN bundle config mirror.https://rubygems.org "https://mirrors.ustc.edu.cn/rubygems/"
+RUN bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
+
+RUN gem --version
+RUN bundle --version
 
 RUN mkdir /mangosteen
 WORKDIR /mangosteen
