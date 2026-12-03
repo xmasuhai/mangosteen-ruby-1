@@ -4,14 +4,45 @@
 
 ### Ruby 版本
 
-- `3.1.2`
+- 本地开发（`.ruby-version`、根目录 `Dockerfile`）：`3.2.11`
+- 宿主镜像（`config/host.Dockerfile`）：`3.2.11`
 
 ### 系统依赖
 
-- RubyGems `3.6.9`
-- Bundler `2.6.9`（随 RubyGems 升级安装）
+- 本地 Ruby `3.2.11`：RubyGems `3.6.9`，Bundler `2.6.9`（随 RubyGems 升级安装）
+- 宿主镜像：显式安装 Bundler `2.4.19`；`config/host.Dockerfile` 未显式固定 RubyGems 版本
 
-#### RubyGems 升级注意事项
+### Gem 依赖版本
+
+以下版本来自 `Gemfile.lock`；Gemfile 版本约束列为 `Gemfile` 中的声明，未指定表示由 Bundler 解析并锁定。
+
+| Gem | Gemfile 版本约束 | 锁定版本 |
+| --- | --- | --- |
+| `bootsnap` | 未指定 | `1.26.0` |
+| `brakeman` | 未指定 | `7.1.1` |
+| `debug` | 未指定 | `1.4.0` |
+| `docscribe` | 未指定 | `1.7.0` |
+| `jwt` | 未指定 | `3.3.1` |
+| `kaminari` | 未指定 | `1.2.2` |
+| `nokogiri` | `>= 1.19.7` | `1.19.7` |
+| `pg` | `~> 1.1` | `1.6.3` |
+| `puma` | `>= 5.0` | `8.0.2` |
+| `rails` | `~> 7.2.3, >= 7.2.3.2` | `7.2.3.2` |
+| `rbs` | 未指定 | `3.10.4` |
+| `rspec-core` | 未指定 | `3.13.6` |
+| `rspec-rails` | `~> 8.0.0` | `8.0.4` |
+| `rspec_api_documentation` | 本地路径依赖 | `6.1.0` |
+| `rubocop` | 未指定 | `1.90.0` |
+| `rubocop-rails-omakase` | 未指定 | `1.1.0` |
+| `rufo` | 未指定 | `0.18.2` |
+| `typeprof` | 未指定 | `0.21.11` |
+| `tzinfo-data` | 未指定（仅特定平台） | `Gemfile.lock` 未锁定 |
+
+此表列出 `Gemfile` 中的直接依赖；宿主镜像在 `config/host.Dockerfile` 中排除了 `development` 和 `test` 组。`tzinfo-data` 虽列在依赖清单中，但未出现在 `Gemfile.lock` 的 `specs` 中。
+
+`Gemfile.lock` 的 `BUNDLED WITH` 版本为 `2.4.19`，与本地 RubyGems 升级后安装的 Bundler `2.6.9` 不同；宿主镜像则显式安装 Bundler `2.4.19`。
+
+#### 本地 Ruby 3.1.2 的 RubyGems 升级注意事项
 
 > 旧版 RubyGems `3.3.7` 运行 `gem -v` 时会出现 `WARN: Unresolved or ambiguous specs during Gem::Specification.reset: tsort (>= 0)` 警告
 
@@ -24,8 +55,8 @@ gem update --system 3.6.9 --no-document
 
 - 只能升级到 `3.6.9`：RubyGems `3.7` 及以上要求 Ruby `3.2+`，无法安装到 Ruby `3.1.2`
 - 不要按警告提示执行 `gem cleanup tsort`，Rails 需要 `tsort 0.2.0`
-- `Gemfile.lock` 中仍是 `BUNDLED WITH 2.3.7`，执行 `bundle install` 等命令后这一行可能被改写，提交前留意
-- 升级只对当前机器生效，其他机器或 `Dockerfile` 构建的镜像若仍是 RubyGems `3.3.7`，需要同样执行一次升级命令
+- `Gemfile.lock` 中是 `BUNDLED WITH 2.4.19`，执行 `bundle install` 等命令后这一行可能被改写，提交前留意
+- 升级仅适用于本地 Ruby `3.1.2` 环境；宿主镜像使用 Ruby `3.2.11`，其 RubyGems 版本未在 `config/host.Dockerfile` 中固定
 
 ---
 
