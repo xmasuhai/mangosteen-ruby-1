@@ -7,7 +7,7 @@ PATH
       rspec (~> 3.0)
 
 GEM
-  remote: https://mirrors.tuna.tsinghua.edu.cn/rubygems/
+  remote: https://mirrors.ustc.edu.cn/rubygems/
   specs:
     actioncable (7.2.3.2)
       actionpack (= 7.2.3.2)
@@ -327,4 +327,4 @@ DEPENDENCIES
   tzinfo-data
 
 BUNDLED WITH
-   2.3.7
+   2.4.19
