@@ -25,9 +25,8 @@ tmp/
 # ai
 .ai
 .junie
-.ai
-.junie
 .agents
+.awb
 .claude
 .codex
 .cursor
