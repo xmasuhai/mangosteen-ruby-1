@@ -2,12 +2,17 @@ FROM ruby:3.2.11
 
 ENV RAILS_ENV=production
 
-# RUN bundle config mirror.https://rubygems.org "https://mirrors.ustc.edu.cn/rubygems/"
-RUN bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
+# 切换源
+RUN bundle config mirror.https://rubygems.org "https://mirrors.ustc.edu.cn/rubygems/"
+# RUN bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
+# RUN bundle config mirror.https://rubygems.org https://docker.1ms.run/rubygems
+
+# 安装打包器依赖
 RUN gem install bundler:2.4.19
 RUN gem --version
 RUN bundle --version
 
+# 新建工作空间
 RUN mkdir /mangosteen
 WORKDIR /mangosteen
 
