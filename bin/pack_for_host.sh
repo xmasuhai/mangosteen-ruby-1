@@ -32,9 +32,6 @@ function title {
   echo
 }
 
-# 本地缓存的依赖包目录：容器中 vendor/cache 目录的完整路径
-vendor_cache_dir=$current_dir/../vendor/cache
-
 yes | rm tmp/mangosteen-*.tar.gz;
 yes | rm $deploy_dir/mangosteen-*.tar.gz;
 
