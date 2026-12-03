@@ -1,16 +1,18 @@
 #!/bin/bash
+
+# setup_host.sh 初始化容器，配置为 host.Dockerfile
+
+# 声明变量，注意在 docker 命令中，需要添加前缀 $ 使用
 root=mangosteen_deploy
 version=$(cat $root/version)
-# DB_PASSWORD=123456
-# version=$(cat mangosteen_deploy/version)
 container_name=mangosteen-prod-1
 db_container_name=db-for-mangosteen
-
 DB_HOST=$db_container_name
 DB_PASSWORD=123456
 
 function set_env {
-  name=$1hint=$2
+  name=$1
+  hint=$2
   [[ ! -z "${!name}" ]] && return
   while [ -z "${!name}" ]; do
     [[ ! -z "$hint" ]] && echo "> 请输入 $name: $hint" || echo "> 请输入 $name:"
@@ -55,12 +57,6 @@ if [ "$(docker ps -aq -f name=^mangosteen-prod-1$)" ]; then
   title 'docker rm'
   docker rm -f $container_name
 fi
-
-# echo 'docker run ...'
-# docker run -d -p 3000:3000 --network=network1 -e DB_HOST=$DB_HOST -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY -e DB_PASSWORD=$DB_PASSWORD --name=$container_name mangosteen:$version
-# echo 'docker exec db...'
-# docker exec -it $container_name bin/rails db:create db:migrate
-# echo 'DONE!'
 
 title 'docker run'
 docker run -d -p 3000:3000 \
