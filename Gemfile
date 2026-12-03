@@ -37,7 +37,7 @@ gem "jwt"
 gem "docscribe"
 gem "rbs"
 gem "typeprof"
-gem 'nokogiri', '>= 1.19.7'
+gem "nokogiri", ">= 1.19.7"
 
 group :development, :test do
   gem "rubocop"
