@@ -34,6 +34,8 @@ module Middleware
     SKIP_JWT_PATHS = Set.new(%w[
     /api/v1/session
     /api/v1/validation_codes
-  ].freeze)
+    ].freeze)
+
+    # 其他方法
   end
 end
