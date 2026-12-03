@@ -16,9 +16,9 @@
 |------|------|
 | **属性名** | `current_user_id` |
 | **数据类型** | `Integer \| nil` |
-| **来源模块** | `AutoJwt` 中间件 (`lib/middleware/auto_jwt.rb`) |
+| **来源模块** | `AutoJwt` 中间件 (`../../lib/middleware`) |
 | **写入时机** | 中间件 `call(env)` 执行期间，仅当 `HTTP_AUTHORIZATION` 头存在且 JWT 解码成功时 |
-| **写入代码位置** | `lib/middleware/auto_jwt.rb:18` |
+| **写入代码位置** | `../../lib/middleware` |
 | **消费代码位置** | `app/controllers/api/v1/mes_controller.rb:8` (`Api::V1::MesController#show`) |
 | **读取方式** | `request.env["current_user_id"]` 或 `env["current_user_id"]` |
 | **示例值** | `42` (用户 ID), `nil` (无有效 JWT 或无 Authorization 头) |
@@ -104,7 +104,7 @@ return render status: :unauthorized, json: { errors: "Invalid JWT" } if currentU
 
 本文档引用并基于以下源码文件进行分析：
 
-- `lib/middleware/auto_jwt.rb`
+- `../../lib/middleware`
   - 链接: [https://github.com/xmasuhai/mangosteen-ruby-1/blob/main/lib/middleware/auto_jwt.rb](https://github.com/xmasuhai/mangosteen-ruby-1/blob/main/lib/middleware/auto_jwt.rb)
   - 说明: 定义 `AutoJwt` 中间件并向 `env` 写入 `current_user_id`
 - `app/controllers/api/v1/mes_controller.rb`

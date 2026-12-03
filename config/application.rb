@@ -42,6 +42,6 @@ module Mangosteen1
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
 
-    config.middleware.use AutoJwt
+    config.middleware.use Middleware::AutoJwt
   end
 end
