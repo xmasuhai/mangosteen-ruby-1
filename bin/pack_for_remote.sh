@@ -25,6 +25,7 @@ gemfile_lock=$current_dir/../Gemfile.lock
 # 本地缓存的依赖包目录：容器中 vendor/cache 目录的完整路径
 vendor_dir=$current_dir/../vendor
 vendor_1=rspec_api_documentation
+api_dir=$current_dir/../doc/api
 
 function title {
   echo
@@ -74,6 +75,10 @@ echo "host.Dockerfile 已上传至 $deploy_dir 并重命名为 Dockerfile"
 title '3.上传 setup 脚本'
 scp $current_dir/setup_remote.sh $user@$ip:$deploy_dir/
 echo "在远程服务器执行的安装脚本 setup_remote.sh 已上传至 $deploy_dir"
+###
+title '上传 API 文档'
+scp -r $api_dir $user@$ip:$deploy_dir/
+echo "API 文档已上传至 $deploy_dir/doc/api"
 ###
 title '4.上传版本号'
 ssh $user@$ip "echo $time > $deploy_dir/version"

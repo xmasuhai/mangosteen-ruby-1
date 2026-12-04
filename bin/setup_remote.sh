@@ -2,6 +2,7 @@
 
 # setup_remote.sh
 
+ip=${ip:-server1}
 user=mangosteen
 # 容器中部署目录 $version 由环境变量传递
 root=/home/$user/deploys/$version
@@ -9,7 +10,10 @@ root=/home/$user/deploys/$version
 container_name=mangosteen-prod-1
 # 数据库容器名称
 db_container_name=db-for-mangosteen
+# api文档网站容器 nginx for api doc website
+nginx_container_name=mangosteen-nginx-1
 MANGOSTEEN_RUBY_SEVER_PORT=3000
+MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT=8080
 
 # 设置环境变量到 ~/.bashrc
 function set_env {
@@ -54,18 +58,18 @@ else
   echo "数据库 $DB_HOST 已创建成功"
 fi
 ###
-title 'docker build'
+title 'app: docker build'
 docker build $root -t mangosteen:$version
-echo "镜像 mangosteen:$version 已构建成功"
+echo "应用镜像 mangosteen:$version 已构建成功"
 ###
 # 判断是否已存在运行应用，存在就删除
 if [ "$(docker ps -aq -f name=^mangosteen-prod-1$)" ]; then
-  title 'docker rm'
+  title 'app: docker rm'
   docker rm -f $container_name
-  echo "旧容器 $container_name 已删除"
+  echo "旧应用容器 $container_name 已删除"
 fi
 ### 运行应用容器
-title 'docker run'
+title 'app: docker run'
 docker run -d -p $MANGOSTEEN_RUBY_SEVER_PORT:3000 \
             --network=network1 \
             --name=$container_name \
@@ -73,7 +77,7 @@ docker run -d -p $MANGOSTEEN_RUBY_SEVER_PORT:3000 \
             -e DB_PASSWORD=$DB_PASSWORD \
             -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
             mangosteen:$version
-echo "容器 $container_name 已运行成功，宿主机端口:容器端口，已映射为 $MANGOSTEEN_RUBY_SEVER_PORT:3000"
+echo "应用容器 $container_name 已运行成功，宿主机端口:容器端口，已映射为 $MANGOSTEEN_RUBY_SEVER_PORT:3000"
 ###
 echo
 echo "是否要更新数据库？[y/N]"
@@ -83,5 +87,14 @@ case $ans in
     n|N|2  )  echo "no" ;;
     ""     )  echo "no" ;;
 esac
+###
+title 'api-doc-website: docker run'
+docker run -d -p $MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT:80 \
+            --network=network1 \
+            --name=$nginx_container_name \
+            -v /home/$user/deploys/$version/api:/usr/share/nginx/html:ro \
+            nginx:latest
+echo "api文档网站容器 $nginx_container_name 已运行成功，宿主机端口:容器端口，已映射为 $MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT:80"
+echo "可查看api文档网站地址 http://$ip:$MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT"
 ###
 title '全部部署脚本执行完毕'
