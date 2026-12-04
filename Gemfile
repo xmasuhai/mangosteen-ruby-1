@@ -1,5 +1,8 @@
-source "https://mirrors.ustc.edu.cn/rubygems/"
+source "https://mirrors.cloud.tencent.com/rubygems/"
+# source "https://mirrors.aliyun.com/rubygems/"
+# source "https://bfsu.edu.cn/rubygems/"
 # source "https://mirrors.tuna.tsinghua.edu.cn/rubygems/"
+# source "https://mirrors.ustc.edu.cn/rubygems/"
 # source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
@@ -40,7 +43,6 @@ gem "typeprof"
 gem "nokogiri", ">= 1.19.7"
 
 group :development, :test do
-  gem "rubocop"
   gem "rspec-rails", "~> 8.0.0"
   gem "rspec-core"
 
@@ -53,6 +55,16 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
+  gem "ruby-lsp"
   # lint formatter
-  gem "rufo"
+  gem "rufo", require: false
+  gem "solargraph", require: false
+
+  # 🤖👮‍♀️
+  gem "rubocop", require: false
+  gem "rubocop-packaging", require: false
+  gem "rubocop-performance", require: false
+  gem "rubocop-rspec", require: false
+  gem "rubocop-shopify", require: false
+  gem "rubocop-thread_safety", require: false
 end
