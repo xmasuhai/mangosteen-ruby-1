@@ -1,8 +1,11 @@
 #!/bin/bash
+
+# pack_for_remote.sh
+
 # 注意修改 user 和 ip（云服务器公网）
 # user=mangosteen
 # ip=121.196.236.94
-# ip=server1 #已映射
+# ip=server1 # cat /etc/hosts 已映射ip
 # 带默认值的声明
 user=${user:-mangosteen}
 ip=${ip:-server1}
@@ -30,22 +33,31 @@ function title {
   echo "###############################################################################"
   echo
 }
-
-mkdir -p $cache_dir # 创建本地缓存目录
-
+###
+title '创建本地缓存目录'
+mkdir -p $cache_dir
+echo "已创建容器部署临时缓存目录 $cache_dir"
+###
 title '打包源代码'
 tar --exclude="tmp/cache/*" --exclude="tmp/deploy_cache/*" --exclude="vendor/*" -cz -f $dist *
+echo "源代码已打包为 $dist"
+###
 title "打包本地依赖 ${vendor_1}"
 # 将项目依赖的 Gem 包下载并缓存到 vendor 目录，确保依赖不变时，远程机器无需再次联网下载
 bundle cache --quiet
 tar -cz -f "$vendor_dir/cache.tar.gz" -C ./vendor cache
 tar -cz -f "$vendor_dir/$vendor_1.tar.gz" -C ./vendor $vendor_1
-
+echo "本地依赖已打包为 $vendor_dir/cache.tar.gz 和 $vendor_dir/$vendor_1.tar.gz"
+###
 title '创建远程目录'
 ssh $user@$ip "mkdir -p $deploy_dir/vendor"  # 在服务器上递归创建部署目录和依赖缓存目录
+echo "已创建远程目录 $deploy_dir"
+###
 title '1.上传源码压缩包和依赖配置文件'
 scp $dist $user@$ip:$deploy_dir/
-yes | rm $dist # 强制删除本地生成的压缩包，释放空间
+echo "源码压缩包已上传至 $deploy_dir ， 包含文件 $gemfile, $gemfile_lock"
+yes | rm $dist
+echo "已删除本地生成的压缩包，释放空间"
 scp $gemfile $user@$ip:$deploy_dir/  # 上传 Gemfile
 scp $gemfile_lock $user@$ip:$deploy_dir/ # 上传 Gemfile.lock
 # 递归上传所有缓存的依赖包 #分别上传 cache.tar.gz 和 $vendor_1.tar.gz
@@ -53,11 +65,22 @@ scp -r $vendor_dir/cache.tar.gz $user@$ip:$deploy_dir/vendor/
 yes | rm $vendor_dir/cache.tar.gz
 scp -r $vendor_dir/$vendor_1.tar.gz $user@$ip:$deploy_dir/vendor/
 yes | rm $vendor_dir/$vendor_1.tar.gz
+echo "源码压缩包和依赖配置文件已上传至 $deploy_dir ， 本地缓存文件已删除，释放空间"
+###
 title '2.上传 Dockerfile'
-scp $current_dir/../config/host.Dockerfile $user@$ip:$deploy_dir/Dockerfile # 上传并重命名 Docker 配置文件
+scp $current_dir/../config/host.Dockerfile $user@$ip:$deploy_dir/Dockerfile
+echo "host.Dockerfile 已上传至 $deploy_dir 并重命名为 Dockerfile"
+###
 title '3.上传 setup 脚本'
-scp $current_dir/setup_remote.sh $user@$ip:$deploy_dir/ # 上传在远程服务器执行的安装脚本
+scp $current_dir/setup_remote.sh $user@$ip:$deploy_dir/
+echo "在远程服务器执行的安装脚本 setup_remote.sh 已上传至 $deploy_dir"
+###
 title '4.上传版本号'
-ssh $user@$ip "echo $time > $deploy_dir/version" # 在远程目录中写入当前版本号文件
-title '执行远程脚本'
+ssh $user@$ip "echo $time > $deploy_dir/version"
+echo "版本文件 version 已上传至 $deploy_dir/version ，版本号为 $time"
+###
+title "打包工作已全部完成，已推送到远程"
+###
+title '开始执行远程脚本'
 ssh $user@$ip "export version=$time; /bin/bash $deploy_dir/setup_remote.sh"
+###

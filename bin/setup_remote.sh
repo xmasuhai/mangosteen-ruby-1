@@ -1,4 +1,7 @@
 #!/bin/bash
+
+# setup_remote.sh
+
 user=mangosteen
 # 容器中部署目录 $version 由环境变量传递
 root=/home/$user/deploys/$version
@@ -6,6 +9,7 @@ root=/home/$user/deploys/$version
 container_name=mangosteen-prod-1
 # 数据库容器名称
 db_container_name=db-for-mangosteen
+MANGOSTEEN_RUBY_SEVER_PORT=3000
 
 # 设置环境变量到 ~/.bashrc
 function set_env {
@@ -19,7 +23,6 @@ function set_env {
   sed -i "1s/^/export $name=${!name}\n/" ~/.bashrc
   echo "${name} 已保存至 ~/.bashrc"
 }
-
 function title {
   echo
   echo "###############################################################################"
@@ -28,14 +31,17 @@ function title {
   echo
 }
 
+###
 title '设置远程机器的环境变量'
+set_env MANGOSTEEN_RUBY_SEVER_PORT
 set_env DB_HOST
 set_env DB_PASSWORD
 set_env RAILS_MASTER_KEY '请将 config/credentials/production.key 的内容复制到这里'
-
+echo "已设置数据库名称 $DB_HOST, 密码 *******, 加密密钥 *******，见 ~/.bashrc"
+###
 title '创建数据库'
 if [ "$(docker ps -aq -f name=^${DB_HOST}$)" ]; then
-  echo '已存在数据库'
+  echo "数据库 $DB_HOST 已存在"
 else
   docker run -d --name $DB_HOST \
             --network=network1 \
@@ -45,26 +51,30 @@ else
             -e PGDATA=/var/lib/postgresql/data/pgdata \
             -v mangosteen-data:/var/lib/postgresql/data \
             postgres:14
-  echo '创建成功'
+  echo "数据库 $DB_HOST 已创建成功"
 fi
-
+###
 title 'docker build'
 docker build $root -t mangosteen:$version
+echo "镜像 mangosteen:$version 已构建成功"
+###
 # 判断是否已存在运行应用，存在就删除
 if [ "$(docker ps -aq -f name=^mangosteen-prod-1$)" ]; then
   title 'docker rm'
   docker rm -f $container_name
+  echo "旧容器 $container_name 已删除"
 fi
-# 运行应用容器
+### 运行应用容器
 title 'docker run'
-docker run -d -p 3000:3000 \
+docker run -d -p $MANGOSTEEN_RUBY_SEVER_PORT:3000 \
             --network=network1 \
             --name=$container_name \
             -e DB_HOST=$DB_HOST \
             -e DB_PASSWORD=$DB_PASSWORD \
             -e RAILS_MASTER_KEY=$RAILS_MASTER_KEY \
             mangosteen:$version
-
+echo "容器 $container_name 已运行成功，宿主机端口:容器端口，已映射为 $MANGOSTEEN_RUBY_SEVER_PORT:3000"
+###
 echo
 echo "是否要更新数据库？[y/N]"
 read ans
@@ -73,5 +83,5 @@ case $ans in
     n|N|2  )  echo "no" ;;
     ""     )  echo "no" ;;
 esac
-
-title '全部执行完毕'
+###
+title '全部部署脚本执行完毕'
