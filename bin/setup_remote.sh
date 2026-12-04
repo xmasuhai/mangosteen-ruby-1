@@ -62,13 +62,13 @@ title 'app: docker build'
 docker build $root -t mangosteen:$version
 echo "应用镜像 mangosteen:$version 已构建成功"
 ###
-# 判断是否已存在运行应用，存在就删除
-if [ "$(docker ps -aq -f name=^mangosteen-prod-1$)" ]; then
+# 判断是否已存在运行应用容器，存在就删除
+if [ "$(docker ps -aq -f name=^$container_name$)" ]; then
   title 'app: docker rm'
   docker rm -f $container_name
   echo "旧应用容器 $container_name 已删除"
 fi
-### 运行应用容器
+###
 title 'app: docker run'
 docker run -d -p $MANGOSTEEN_RUBY_SEVER_PORT:3000 \
             --network=network1 \
@@ -87,6 +87,12 @@ case $ans in
     n|N|2  )  echo "no" ;;
     ""     )  echo "no" ;;
 esac
+# 判断是否已存在运行api文档容器，存在就删除
+if [ "$(docker ps -aq -f name=^$nginx_container_name$)" ]; then
+  title 'app: docker rm'
+  docker rm -f $nginx_container_name
+  echo "旧应用容器 $nginx_container_name 已删除"
+fi
 ###
 title 'api-doc-website: docker run'
 docker run -d -p $MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT:80 \
