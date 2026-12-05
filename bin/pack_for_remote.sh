@@ -2,6 +2,7 @@
 
 # pack_for_remote.sh
 
+start=$EPOCHREALTIME
 # 注意修改 user 和 ip（云服务器公网）
 # user=mangosteen
 # ip=121.196.236.94
@@ -34,6 +35,7 @@ function title {
   echo "###############################################################################"
   echo
 }
+
 ###
 title '创建本地缓存目录'
 mkdir -p $cache_dir
@@ -85,7 +87,10 @@ ssh $user@$ip "echo $time > $deploy_dir/version"
 echo "版本文件 version 已上传至 $deploy_dir/version ，版本号为 $time"
 ###
 title "打包工作已全部完成，已推送到远程"
+end=$EPOCHREALTIME
+awk "BEGIN { printf \"共耗时: %.3f 秒\n\", $end - $start }"
 ###
-title '开始执行远程脚本'
+title '将要开始执行远程脚本'
 ssh $user@$ip "export version=$time; /bin/bash $deploy_dir/setup_remote.sh"
+echo "远程脚本已开始执行，请耐心等待"
 ###
