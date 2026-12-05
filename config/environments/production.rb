@@ -42,8 +42,8 @@ Rails.application.configure do
   # config.assume_ssl = true
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
-  # config.force_ssl = false # for temporary use http
-  config.force_ssl = true
+  config.force_ssl = false # for temporary use http
+  # config.force_ssl = true
 
   # Skip http-to-https redirect for the default health check endpoint.
   # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
@@ -71,6 +71,18 @@ Rails.application.configure do
   # Disable caching for Action Mailer templates even if Action Controller
   # caching is enabled.
   config.action_mailer.perform_caching = false
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:         "smtp.qq.com",
+    port:            587,
+    domain:          "smtp.qq.com",
+    user_name:       "xmasuhai@qq.com",
+    password:        Rails.application.credentials.email_password,
+    authentication:  "plain",
+    enable_starttls: true,
+    open_timeout:    10,
+    read_timeout:    10 }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
