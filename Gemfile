@@ -69,5 +69,4 @@ group :development, :test do
   gem "rubocop-rspec", require: false
   gem "rubocop-shopify", require: false
   gem "rubocop-thread_safety", require: false
-
 end
