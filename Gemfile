@@ -1,9 +1,9 @@
 source "https://mirrors.cloud.tencent.com/rubygems/"
-# source "https://mirrors.aliyun.com/rubygems/"
-# source "https://bfsu.edu.cn/rubygems/"
 # source "https://mirrors.tuna.tsinghua.edu.cn/rubygems/"
-# source "https://mirrors.ustc.edu.cn/rubygems/"
 # source "https://rubygems.org"
+# source "https://bfsu.edu.cn/rubygems/"
+# source "https://mirrors.aliyun.com/rubygems/"
+# source "https://mirrors.ustc.edu.cn/rubygems/"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.2.3", ">= 7.2.3.2"
@@ -37,10 +37,11 @@ gem "bootsnap", require: false
 gem "kaminari"
 gem "rspec_api_documentation", path: "./vendor/rspec_api_documentation"
 gem "jwt"
-gem "docscribe"
-gem "rbs"
 gem "typeprof"
 gem "nokogiri", ">= 1.19.7"
+# 📝 docs:文档生成
+gem "docscribe", group: :development
+gem "rbs", group: :development
 
 group :development, :test do
   gem "rspec-rails", "~> 8.0.0"
@@ -57,14 +58,16 @@ group :development, :test do
 
   gem "ruby-lsp"
   # lint formatter
-  gem "rufo", require: false
+  gem "standard", ">= 1.57"
+  gem "rufo"
   gem "solargraph", require: false
 
   # 🤖👮‍♀️
-  gem "rubocop", require: false
+  gem "rubocop"
   gem "rubocop-packaging", require: false
   gem "rubocop-performance", require: false
   gem "rubocop-rspec", require: false
   gem "rubocop-shopify", require: false
   gem "rubocop-thread_safety", require: false
+
 end
