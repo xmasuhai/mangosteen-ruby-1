@@ -3,6 +3,7 @@
 # 检查是否已加载过
 [[ -n "$set_env" ]] && return
 
+# 设置环境变量到 ~/.bashrc
 function set_env {
   name=$1
   hint=$2

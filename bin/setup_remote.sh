@@ -2,6 +2,17 @@
 
 # setup_remote.sh
 
+# 获取当前脚本所在的绝对路径
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 导入工具脚本
+# 直接在同级目录下找 tool_scripts
+source "$SCRIPT_DIR/tool_scripts/title.sh"
+source "$SCRIPT_DIR/tool_scripts/timer.sh"
+source "$SCRIPT_DIR/tool_scripts/set_env.sh"
+
+timer.start "远程部署"
+
 ip=${ip:-server1}
 user=mangosteen
 # 容器中部署目录 $version 由环境变量传递
@@ -14,26 +25,6 @@ db_container_name=db-for-mangosteen
 nginx_container_name=mangosteen-nginx-1
 MANGOSTEEN_RUBY_SEVER_PORT=3000
 MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT=8080
-
-# 设置环境变量到 ~/.bashrc
-function set_env {
-  name=$1
-  hint=$2
-  [[ ! -z "${!name}" ]] && return
-  while [ -z "${!name}" ]; do
-    [[ ! -z "$hint" ]] && echo "> 请输入 $name: $hint" || echo "> 请输入 $name:"
-    read $name
-  done
-  sed -i "1s/^/export $name=${!name}\n/" ~/.bashrc
-  echo "${name} 已保存至 ~/.bashrc"
-}
-function title {
-  echo
-  echo "###############################################################################"
-  echo "## $1"
-  echo "###############################################################################"
-  echo
-}
 
 ###
 title '设置远程机器的环境变量'
@@ -104,3 +95,5 @@ echo "api文档网站容器 $nginx_container_name 已运行成功，宿主机端
 echo "可查看api文档网站地址 http://$ip:$MANGOSTEEN_RUBY_API_DOC_WEBSITE_PORT"
 ###
 title '全部部署脚本执行完毕'
+timer.end "远程部署"
+###

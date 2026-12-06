@@ -2,7 +2,17 @@
 
 # pack_for_remote.sh
 
-start=$EPOCHREALTIME
+# 获取当前脚本所在的绝对路径
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 导入工具脚本
+# 直接在同级目录下找 tool_scripts
+source "$SCRIPT_DIR/tool_scripts/title.sh"
+source "$SCRIPT_DIR/tool_scripts/timer.sh"
+source "$SCRIPT_DIR/tool_scripts/set_env.sh"
+
+timer.start "远程打包"
+
 # 注意修改 user 和 ip（云服务器公网）
 # user=mangosteen
 # ip=121.196.236.94
@@ -27,14 +37,6 @@ gemfile_lock=$current_dir/../Gemfile.lock
 vendor_dir=$current_dir/../vendor
 vendor_1=rspec_api_documentation
 api_dir=$current_dir/../doc/api
-
-function title {
-  echo
-  echo "###############################################################################"
-  echo "## $1"
-  echo "###############################################################################"
-  echo
-}
 
 ###
 title '创建本地缓存目录'
@@ -75,6 +77,7 @@ scp $current_dir/../config/host.Dockerfile $user@$ip:$deploy_dir/Dockerfile
 echo "host.Dockerfile 已上传至 $deploy_dir 并重命名为 Dockerfile"
 ###
 title '3.上传 setup 脚本'
+scp -r $current_dir/tool_scripts $user@$ip:$deploy_dir/
 scp $current_dir/setup_remote.sh $user@$ip:$deploy_dir/
 echo "在远程服务器执行的安装脚本 setup_remote.sh 已上传至 $deploy_dir"
 ###
@@ -88,7 +91,7 @@ echo "版本文件 version 已上传至 $deploy_dir/version ，版本号为 $tim
 ###
 title "打包工作已全部完成，已推送到远程"
 end=$EPOCHREALTIME
-awk "BEGIN { printf \"共耗时: %.3f 秒\n\", $end - $start }"
+timer.end "远程打包"
 ###
 title '将要开始执行远程脚本'
 ssh $user@$ip "export version=$time; /bin/bash $deploy_dir/setup_remote.sh"
