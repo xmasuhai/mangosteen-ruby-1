@@ -8,9 +8,13 @@ inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 #   Enabled: false
 AllCops:
   Exclude:
-    - '.vscode/**/*'
-    - 'db/schema.rb'
-    - 'node_modules/**/*'
-    - 'vendor/**/*'
-    - 'spec/**/*'
-    - '/usr/local/rvm/gems/**/*'
+    - ".vscode/**/*"
+    - "db/schema.rb"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+    - "spec/**/*"
+    - "/usr/local/rvm/gems/**/*"
+
+Layout/SpaceInsideHashLiteralBraces:
+  Enabled: true
+  EnforcedStyle: space
