@@ -2,16 +2,16 @@
 
 # pack_for_host.sh
 
-# 检查目标目录并动态设置基础路径
-if [ -d "/IdeaProjects" ]; then
-  BASE_DIR="/IdeaProjects"
-elif [ -d "/workspaces" ]; then
-  BASE_DIR="/workspaces"
-else
-  echo "错误: 未找到 /workspaces 或 /IdeaProjects 目录，脚本退出。"
-  exit 1
-fi
-echo "检测到有效目录，使用基础路径: ${BASE_DIR}"
+# 获取当前脚本所在的绝对路径
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 导入工具脚本
+# 直接在同级目录下找 tool_scripts
+source "$SCRIPT_DIR/tool_scripts/title.sh"
+source "$SCRIPT_DIR/tool_scripts/base_dir.sh"
+source "$SCRIPT_DIR/tool_scripts/timer.sh"
+
+timer.start "本地打包计时"
 
 # 注意修改 oh-my-env 目录名为你的目录名
 dir=oh-my-env-2
@@ -25,14 +25,6 @@ gemfile=$current_dir/../Gemfile
 gemfile_lock=$current_dir/../Gemfile.lock
 vendor_dir=$current_dir/../vendor
 vendor_1=rspec_api_documentation
-
-function title {
-  echo
-  echo "###############################################################################"
-  echo "## $1"
-  echo "###############################################################################"
-  echo
-}
 
 yes | rm tmp/mangosteen-*.tar.gz;
 yes | rm $deploy_dir/mangosteen-*.tar.gz;
@@ -69,6 +61,7 @@ cp $current_dir/../config/host.Dockerfile $deploy_dir/Dockerfile
 echo "Dockerfile 已上传至 $deploy_dir"
 ###
 title '上传 setup 脚本'
+cp -r $current_dir/tool_scripts $deploy_dir/
 cp $current_dir/setup_host.sh $deploy_dir/
 echo "setup_host.sh 已上传至 $deploy_dir"
 ###
@@ -77,3 +70,6 @@ echo $time > $deploy_dir/version
 echo "版本文件 version 已上传至 $deploy_dir/version"
 ###
 echo '宿主机上传完成，下一步请在宿主机上执行 mangosteen_deploy/setup_host.sh 脚本以完成部署。'
+###
+timer.end "本地打包计时"
+###

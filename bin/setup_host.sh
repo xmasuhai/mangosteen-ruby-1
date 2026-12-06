@@ -2,6 +2,17 @@
 
 # setup_host.sh 初始化容器，配置为 host.Dockerfile
 
+# 获取当前脚本所在的绝对路径
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 导入工具脚本
+# 直接在同级目录下找 tool_scripts
+source "$SCRIPT_DIR/tool_scripts/title.sh"
+source "$SCRIPT_DIR/tool_scripts/timer.sh"
+source "$SCRIPT_DIR/tool_scripts/set_env.sh"
+
+timer.start "本地部署"
+
 # 声明变量，注意在 docker 命令中，需要添加前缀 $ 使用
 root=mangosteen_deploy
 version=$(cat $root/version)
@@ -10,26 +21,6 @@ db_container_name=db-for-mangosteen-host-prod
 DB_HOST=$db_container_name
 DB_PASSWORD=123456
 HOST_PROD_PORT=3001
-
-function set_env {
-  name=$1
-  hint=$2
-  [[ ! -z "${!name}" ]] && return
-  while [ -z "${!name}" ]; do
-    [[ ! -z "$hint" ]] && echo "> 请输入 $name: $hint" || echo "> 请输入 $name:"
-    read $name
-  done
-  sed -i "1s/^/export $name=${!name}\n/" ~/.bashrc
-  echo "${name} 已保存至 ~/.bashrc"
-}
-
-function title {
-  echo
-  echo "###############################################################################"
-  echo "## $1"
-  echo "###############################################################################"
-  echo
-}
 
 ###
 title '设置远程机器的环境变量'
@@ -81,3 +72,6 @@ case $ans in
 esac
 
 title "全部执行完毕，确认是否正确配置 force_ssl，请访问宿主机端口 curl -v http://localhost:$HOST_PROD_PORT"
+
+###
+timer.end "本地部署"
