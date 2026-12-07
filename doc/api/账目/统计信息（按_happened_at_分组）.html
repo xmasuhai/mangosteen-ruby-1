@@ -187,18 +187,18 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxMjc1LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5NjIwNjQ5OH0.e-fYhVVkX2KwlIrPF4LSal0WMx-jvzhdx-8ZNuZrtOc
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo0MDUsImVtYWlsIjoiMUAxNjMuY29tIiwiZXhwIjoxNzk2NjYwNjYzfQ.M9JHaRxayLNFfL1TY9diCS02yO2rQyXjyNNm-Ktrpg0
 Accept: application/json
 Content-Type: application/json
 Host: example.org
 Cookie: </pre>
 
           <h4>Route</h4>
-          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-11-22&amp;happened_before=2026-12-12&amp;kind=expenses&amp;group_by=happened_at</pre>
+          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-11-27&amp;happened_before=2026-12-17&amp;kind=expenses&amp;group_by=happened_at</pre>
 
             <h4>Query Parameters</h4>
-            <pre class="request query_parameters highlight">happened_after: 2026-11-22
-happened_before: 2026-12-12
+            <pre class="request query_parameters highlight">happened_after: 2026-11-27
+happened_before: 2026-12-17
 kind: expenses
 group_by: happened_at</pre>
 
@@ -213,10 +213,10 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;3a7e6dcdf84ffb7e4710e8ccb8188e04&quot;
+etag: W/&quot;987ccd6fcf9f42aa2e550d6ba13b0cdb&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 50bf5e53-bc11-4c95-9315-80e79f9cb20f
-x-runtime: 0.003583
+x-request-id: e3b7e4e0-c11d-4be3-b9b0-81d39a8721dd
+x-runtime: 0.003671
 content-length: 150</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
@@ -224,15 +224,15 @@ content-length: 150</pre>
               <pre class="response body">{
   &quot;groups&quot;: [
     {
-      &quot;happened_at&quot;: &quot;2026-11-26&quot;,
-      &quot;amount&quot;: 300
-    },
-    {
-      &quot;happened_at&quot;: &quot;2026-11-29&quot;,
-      &quot;amount&quot;: 300
-    },
-    {
       &quot;happened_at&quot;: &quot;2026-12-01&quot;,
+      &quot;amount&quot;: 300
+    },
+    {
+      &quot;happened_at&quot;: &quot;2026-12-04&quot;,
+      &quot;amount&quot;: 300
+    },
+    {
+      &quot;happened_at&quot;: &quot;2026-12-06&quot;,
       &quot;amount&quot;: 300
     }
   ],
