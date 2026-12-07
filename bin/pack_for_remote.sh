@@ -94,6 +94,6 @@ end=$EPOCHREALTIME
 timer.end "远程打包"
 ###
 title '将要开始执行远程脚本'
+echo "远程脚本已开始执行，请耐心等待..."
 ssh $user@$ip "export version=$time; /bin/bash $deploy_dir/setup_remote.sh"
-echo "远程脚本已开始执行，请耐心等待"
 ###

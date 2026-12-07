@@ -1,9 +1,11 @@
 class ValidationCode < ApplicationRecord
   # email必填
   validates :email, presence: true
-  # email合法格式验证 format: { with: /\A.+@.+\z/, }
-  # /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/
-  validates :email, format: { with: /\A[^@\s]+@[^@\s]+\z/, message: "is invalid" }
+  # email合法格式验证
+  # format: { with: /\A.+@.+\z/, }
+  # /\A[^@\s]+@[^@\s]+\z/
+  # /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/
+  validates :email, format: { with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/, message: "is invalid" }
 
   # 钩子函数
   before_create :generate_code
