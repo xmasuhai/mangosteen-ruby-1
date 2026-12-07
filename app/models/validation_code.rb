@@ -22,11 +22,11 @@ class ValidationCode < ApplicationRecord
   # 仅生产环境才发送邮件，开发测试环境直接返回
   # @return [Object]
   def send_email
-    UserMailer.welcome_email(self.email).deliver
+    UserMailer.welcome_email(self.email).deliver_now
     # if Rails.env.production?
     #   UserMailer.welcome_email(self.email).deliver
     # else
-    #   UserMailer.welcome_email(self.email).deliver
+    #   UserMailer.welcome_email(self.email)
     # end
   end
 end

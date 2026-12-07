@@ -6,7 +6,7 @@ resource "验证码api" do
     parameter :email, type: :string
     let(:email) { '1@qq.com' }
     example "请求发送验证码" do
-      expect(UserMailer).to receive(:welcome_email).with(email)
+      expect(UserMailer).to receive(:welcome_email).with(email).and_call_original
       do_request
       expect(status).to eq 200
       expect(response_body).to eq " "
