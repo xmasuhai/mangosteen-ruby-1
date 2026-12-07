@@ -1,6 +1,10 @@
 class ValidationCode < ApplicationRecord
   # email必填
   validates :email, presence: true
+  # email合法格式验证 format: { with: /\A.+@.+\z/, }
+  # /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/
+  validates :email, format: { with: /\A[^@\s]+@[^@\s]+\z/, message: "is invalid" }
+
   # 钩子函数
   before_create :generate_code
   # 保存成功后执行
@@ -15,9 +19,14 @@ class ValidationCode < ApplicationRecord
   end
 
   # 发送邮件.
-  #
+  # 仅生产环境才发送邮件，开发测试环境直接返回
   # @return [Object]
   def send_email
-    UserMailer.welcome_email(self.email).deliver_now
+    UserMailer.welcome_email(self.email).deliver
+    # if Rails.env.production?
+    #   UserMailer.welcome_email(self.email).deliver
+    # else
+    #   UserMailer.welcome_email(self.email).deliver
+    # end
   end
 end
