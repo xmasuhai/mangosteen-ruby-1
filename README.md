@@ -102,6 +102,14 @@ bin/rails c
 bin/rake docs:generate
 ```
 
+- Ruby 3.2 移除了 `File.exists?`（该方法自 Ruby 2.1 起已弃用），应改用 `File.exist?`。
+- 本项目通过 `Gemfile` 的本地路径依赖加载 `vendor/rspec_api_documentation` 6.1.0；
+- 因此只更新 `Gemfile.lock` 或执行 `bundle update` 不会更新这份 vendored 代码。
+- RubyGems 目前列出的该 gem 版本仍为 6.1.0，没有可直接升级的较新版本；
+- 当前修复是在 vendored 代码中改用 `File.exist?`。
+- 若改用其他发行版或维护中的 fork，应先确认其调用已改为 `File.exist?` 且支持 Ruby 3.2+，再移除 `Gemfile` 中的 `path:` 选项、指定该版本并执行 `bundle update rspec_api_documentation`。
+- 没有项目配置可以让 Ruby 3.2 恢复 `File.exists?`。
+
 ---
 
 ## 查看生成api文档网页
