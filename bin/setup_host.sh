@@ -21,6 +21,7 @@ db_container_name=db-for-mangosteen-host-prod
 DB_HOST=$db_container_name
 DB_PASSWORD=123456
 HOST_PROD_PORT=3001
+HOST_DB_PROD_PORT=5433
 
 ###
 title '设置远程机器的环境变量'
@@ -34,6 +35,7 @@ if [ "$(docker ps -aq -f name=^${DB_HOST}$)" ]; then
   echo "数据库 $DB_HOST 已存在"
 else
   docker run -d --name $DB_HOST \
+            -p $HOST_DB_PROD_PORT:5432 \
             --network=network1 \
             -e POSTGRES_USER=mangosteen \
             -e POSTGRES_DB=mangosteen_production \
