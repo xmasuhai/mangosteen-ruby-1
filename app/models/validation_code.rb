@@ -5,7 +5,10 @@ class ValidationCode < ApplicationRecord
   # format: { with: /\A.+@.+\z/, }
   # /\A[^@\s]+@[^@\s]+\z/
   # /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/
-  validates :email, format: { with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/, message: "is invalid" }
+  validates :email, format: {
+    with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/,
+    message: :invalid
+  }
 
   # 钩子函数
   before_create :generate_code

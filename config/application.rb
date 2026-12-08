@@ -43,5 +43,7 @@ module Mangosteen1
     config.api_only = true
 
     config.middleware.use Middleware::AutoJwt
+    # i18n
+    config.i18n.default_locale = "zh-CN"
   end
 end

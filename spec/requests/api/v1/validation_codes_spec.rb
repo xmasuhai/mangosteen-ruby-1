@@ -19,7 +19,7 @@ RSpec.describe "Api::V1::ValidationCodes", type: :request do
       expect(response).to have_http_status(:unprocessable_content)
       json = JSON.parse(response.body)
       # 邮箱地址不合法
-      expect(json['errors']['email'][0]).to eq('is invalid')
+      expect(json['errors']['email'][0]).to eq('格式不正确')
     end
   end
 end
