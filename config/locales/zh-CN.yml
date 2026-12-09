@@ -9,3 +9,9 @@ zh-CN:
           attributes:
             email:
               invalid: "邮件地址格式不正确"
+  activemodel:
+    errors:
+      messages:
+        invalid: "格式不正确"
+        blank: "不能为空"
+        not_found: "未找到对应的记录"
