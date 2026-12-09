@@ -145,9 +145,9 @@ RSpec.describe "Api::V1::Items", type: :request do
         headers: user.generate_auth_header, params: {}
       expect(response).to have_http_status :unprocessable_content # 422
       json = JSON.parse response.body
-      expect(json['errors']['amount'][0]).to eq "can't be blank"
-      expect(json['errors']['tags_id'][0]).to eq "can't be blank"
-      expect(json['errors']['happened_at'][0]).to eq "can't be blank"
+      expect(json['errors']['amount'][0]).to eq "不能为空"
+      expect(json['errors']['tags_id'][0]).to eq "不能为空"
+      expect(json['errors']['happened_at'][0]).to eq "不能为空"
     end
   end
 

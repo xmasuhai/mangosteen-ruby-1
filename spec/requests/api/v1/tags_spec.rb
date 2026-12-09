@@ -79,7 +79,7 @@ RSpec.describe "Api::V1::Tags", type: :request do
 
       expect(response).to have_http_status :unprocessable_content # 422
       json = JSON.parse response.body
-      expect(json['errors']["name"][0]).to eq "can't be blank"
+      expect(json['errors']["name"][0]).to eq "不能为空"
     end
     it "登录后，创建标签失败，没填 sign" do
       tag = { name: 'tag1', sign: '😄' }
@@ -89,7 +89,7 @@ RSpec.describe "Api::V1::Tags", type: :request do
 
       expect(response).to have_http_status :unprocessable_content # 422
       json = JSON.parse response.body
-      expect(json['errors']["sign"][0]).to eq "can't be blank"
+      expect(json['errors']["sign"][0]).to eq "不能为空"
     end
   end
 

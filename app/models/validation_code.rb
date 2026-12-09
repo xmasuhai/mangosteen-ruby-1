@@ -6,8 +6,8 @@ class ValidationCode < ApplicationRecord
   # /\A[^@\s]+@[^@\s]+\z/
   # /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/
   validates :email, format: {
-    with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/,
-    message: :invalid
+    # with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/, message: :invalid
+    with: /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{1,6}\z/
   }
 
   # 钩子函数
@@ -29,7 +29,7 @@ class ValidationCode < ApplicationRecord
   def send_email
     UserMailer.welcome_email(self.email).deliver_now
     # if Rails.env.production?
-    #   UserMailer.welcome_email(self.email).deliver
+    #   UserMailer.welcome_email(self.email).deliver # old version
     # else
     #   UserMailer.welcome_email(self.email)
     # end

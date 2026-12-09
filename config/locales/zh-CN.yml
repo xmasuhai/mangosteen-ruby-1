@@ -2,7 +2,8 @@ zh-CN:
   activerecord:
     errors:
       messages: # 通用报错
-        invalid: "格式不正确"
+        invalid: "格式不正确" # "is invalid"
+        blank: "不能为空" # "can't be blank"
       models:
         validation_code:
           attributes:
