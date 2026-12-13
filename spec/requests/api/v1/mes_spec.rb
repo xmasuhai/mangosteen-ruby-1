@@ -6,8 +6,9 @@ RSpec.describe "Api::V1::Mes", type: :request do
   describe "获取当前用户" do
     it "登录后成功获取" do
       user = User.create email: 'xmasuhai@163.com'
+      validation_code = ValidationCode.create email: user.email, kind: "sign_in"
       post '/api/v1/session',
-        params: { email: 'xmasuhai@163.com', code: '123456' }
+        params: { email: user.email, code: validation_code.code }
       json = JSON.parse response.body
       jwtString = json["jwt"]
       expect(jwtString).to be_a(String)

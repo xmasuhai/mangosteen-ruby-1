@@ -7,7 +7,7 @@ resource "会话" do
     parameter :code, "验证码", required: true
     response_field :jwt, "JWT，用于验证用户身份的 token"
     let(:email) { "1@qq.com" }
-    let(:code) { "123456" }
+    let(:code) { ValidationCode.create(email: email, kind: "sign_in").code }
     example "登录" do
       do_request
       expect(status).to eq Rack::Utils.status_code(:ok)
