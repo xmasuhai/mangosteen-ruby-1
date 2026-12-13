@@ -38,11 +38,20 @@ RSpec.describe "Api::V1::Sessions", type: :request do
       json = JSON.parse response.body
       expect(json["errors"]["code"][0]).to eq "未找到对应的记录"
     end
+    it "正确的邮箱但错误的验证码不能登录" do
+      validation_code = ValidationCode.create email: '1@163.com', kind: "sign_in"
+      post '/api/v1/session', params: { email: validation_code.email, code: '123456' }
+      expect(response).to have_http_status(:unprocessable_content)
+      json = JSON.parse response.body
+      expect(json["errors"]["code"][0]).to eq "未找到对应的记录"
+    end
     it "验证码使用后不能重复使用" do
       validation_code = ValidationCode.create email: '1@163.com', kind: "sign_in"
+      expect(validation_code.reload.used_at).to be_nil
       # First login should succeed
       post '/api/v1/session', params: { email: validation_code.email, code: validation_code.code }
       expect(response).to have_http_status(:ok)
+      expect(validation_code.reload.used_at).not_to be_nil
       # Second login with same code should fail
       post '/api/v1/session', params: { email: validation_code.email, code: validation_code.code }
       expect(response).to have_http_status(:unprocessable_content)

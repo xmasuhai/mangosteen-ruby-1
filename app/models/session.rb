@@ -9,7 +9,7 @@ class Session
   # 检查验证码.
   # @return [Object]
   def check_validation_code
-    return if self.code.empty?
+    return self.errors.add :code, :not_found if self.code.empty?
     validation_code = ValidationCode.find_by(email: self.email, code: self.code, used_at: nil)
     if validation_code
       validation_code.update!(used_at: Time.current)

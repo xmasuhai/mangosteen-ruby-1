@@ -7,7 +7,15 @@ class Api::V1::SessionsController < ApplicationController
     session = Session.new params.permit :email, :code
     if session.valid?
       user = User.find_or_create_by email: session.email
-      render status: :ok, json: { jwt: user.generate_jwt }
+      put("_______________________")
+      put session
+      put user
+      put "params[:email]"
+      put params[:email]
+      put "params[:code]"
+      put params[:code]
+      put("_______________________")
+      render status: :ok, json: { jwt: user.generate_jwt, message: "fuck" }
     else
       render status: :unprocessable_content, json: { errors: session.errors }
     end
