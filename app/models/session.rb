@@ -10,7 +10,12 @@ class Session
   # @return [Object]
   def check_validation_code
     return if self.code.empty?
-    self.errors.add :code, :not_found unless
-      ValidationCode.exists? email: self.email, code: self.code, used_at: nil
+    validation_code = ValidationCode.find_by(email: self.email, code: self.code, used_at: nil)
+    if validation_code
+      validation_code.update!(used_at: Time.current)
+    else
+      self.errors.add :code, :not_found
+      self.errors.add :email, :not_found
+    end
   end
 end
