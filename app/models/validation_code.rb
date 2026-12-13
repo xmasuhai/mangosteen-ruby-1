@@ -15,7 +15,7 @@ class ValidationCode < ApplicationRecord
   # 保存成功后执行
   after_create :send_email
 
-  enum :kind, { sign_in: 0, reset_password: 1 }
+  enum :kind, { sign_in: 0, sign_up: 1, reset_password: 2 }
 
   # 生成验证码.
   # @return [Object]
