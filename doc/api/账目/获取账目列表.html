@@ -131,7 +131,7 @@ table th, table td {
               </tr>
               <tr>
                 <td>
-                    <span class="name">created_after</span>
+                    <span class="name">happened_after</span>
                 </td>
                 <td>
                   <span class="description">创建起始时间（筛选条件）</span>
@@ -139,7 +139,7 @@ table th, table td {
               </tr>
               <tr>
                 <td>
-                    <span class="name">created_before</span>
+                    <span class="name">happened_before</span>
                 </td>
                 <td>
                   <span class="description">创建结束时间（筛选条件）</span>
@@ -211,18 +211,18 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMDc3LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5NzIyNzE1MX0.z41o80OnEyHCaGo2dxxzxUwKsncg7FVdVU2z7wrSuTY
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMTg3LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODM2ODg1MX0.qxZnd6d7cSkoHMfNJzZgcgA9T-DBIbe1eosW913uj-0
 Accept: application/json
 Content-Type: application/json
 Host: example.org
 Cookie: </pre>
 
           <h4>Route</h4>
-          <pre class="request route highlight">GET /api/v1/items?created_after=2026-12-04+11%3A45%3A51+%2B0800&amp;created_before=2026-12-24+11%3A45%3A51+%2B0800</pre>
+          <pre class="request route highlight">GET /api/v1/items?happened_after=2026-12-17+16%3A54%3A11+%2B0800&amp;happened_before=2027-01-06+16%3A54%3A11+%2B0800</pre>
 
             <h4>Query Parameters</h4>
-            <pre class="request query_parameters highlight">created_after: 2026-12-04 11:45:51 +0800
-created_before: 2026-12-24 11:45:51 +0800</pre>
+            <pre class="request query_parameters highlight">happened_after: 2026-12-17 16:54:11 +0800
+happened_before: 2027-01-06 16:54:11 +0800</pre>
 
 
 
@@ -235,10 +235,10 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;cc3fa7eb7a177818576091be8690cec9&quot;
+etag: W/&quot;dd317e544994adc5ad15f5b7db8a2e13&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 60fda1b1-c59c-46b1-b465-41148f379ca9
-x-runtime: 0.011485
+x-request-id: 4c83fa2c-2b50-4376-89c4-7a2690eaaefe
+x-runtime: 0.012051
 content-length: 2134</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
@@ -246,133 +246,133 @@ content-length: 2134</pre>
               <pre class="response body">{
   &quot;resources&quot;: [
     {
-      &quot;id&quot;: 2712,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2865,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.189Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.194Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.194Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.731Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.738Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.738Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2713,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2866,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.195Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.196Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.196Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.739Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.740Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.740Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2714,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2867,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.197Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.198Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.198Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.741Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.743Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.743Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2715,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2868,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.199Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.200Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.200Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.744Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.745Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.745Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2716,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2869,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.201Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.202Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.202Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.746Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.747Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.747Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2717,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2870,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.202Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.203Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.203Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.748Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.749Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.749Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2718,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2871,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.204Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.205Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.205Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.751Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.752Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.752Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2719,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2872,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.205Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.206Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.206Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.753Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.754Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.754Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2720,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2873,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.207Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.207Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.207Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.755Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.756Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.756Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2721,
-      &quot;user_id&quot;: 2077,
+      &quot;id&quot;: 2874,
+      &quot;user_id&quot;: 2187,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3161
+        3335
       ],
-      &quot;happened_at&quot;: &quot;2026-12-14T03:45:51.208Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-14T03:45:51.209Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-14T03:45:51.209Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.757Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.758Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.758Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     }
   ],
