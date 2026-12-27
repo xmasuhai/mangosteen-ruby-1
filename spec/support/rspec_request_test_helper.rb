@@ -38,8 +38,8 @@ module RequestTestHelper
       amount: 9100, happened_at: custom_date_time, kind: 'expenses',
       user_id: user.id, tags_id: tag_ids
     }
-    # item = Item.create amount: 100, created_at: Time.new(2027, 1, 1, 0, 0, 0, "+00:00")
-    # item = Item.create amount: 100, created_at: Time.new(2027, 1, 1, 0, 0, 0, "Z")
+    # item = Item.create amount: 100, happened_at: Time.new(2027, 1, 1, 0, 0, 0, "+00:00")
+    # item = Item.create amount: 100, happened_at: Time.new(2027, 1, 1, 0, 0, 0, "Z")
     { user: , common_item_attr: }
   end
 

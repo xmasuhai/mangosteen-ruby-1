@@ -6,7 +6,7 @@ class Api::V1::ItemsController < ApplicationController
     return render status: :unauthorized, json: { errors: "Invalid JWT" } if current_user_id.nil?
     items = Item
       .where(user_id: current_user_id)
-      .where({ created_at: params[:created_after]..params[:created_before] })
+      .where({ happened_at: params[:happened_after]..params[:happened_before] })
       .page(params[:page])
     render json: {
       resources: items,

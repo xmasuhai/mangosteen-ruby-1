@@ -11,8 +11,8 @@ resource "账目" do
   get "/api/v1/items" do
     # 添加输入
     parameter :page, "页码"
-    parameter :created_after, "创建起始时间（筛选条件）"
-    parameter :created_before, "创建结束时间（筛选条件）"
+    parameter :happened_after, "创建起始时间（筛选条件）"
+    parameter :happened_before, "创建结束时间（筛选条件）"
     # 响应描述 # 共有选项语法 with_options
     with_options scope: :resources do
       response_field :id, "ID"
@@ -26,15 +26,15 @@ resource "账目" do
     end
 
     # 传参声明示例
-    let(:created_after) { Time.now - 10.day }
-    let(:created_before) { Time.now + 10.day }
+    let(:happened_after) { Time.now - 10.day }
+    let(:happened_before) { Time.now + 10.day }
 
     example "获取账目列表" do
       tag = Tag.create! name: 'tag', sign: '😄', user_id: current_user.id
       11.times do |i|
         Item.create! kind: i % 2 == 0 ? "expenses" : "incomes", amount: 100,
           user_id: current_user.id, tags_id: [tag.id],
-          happened_at: Time.now # , created_at: Time.now
+          happened_at: Time.now
       end
       do_request
       expect(status).to eq 200

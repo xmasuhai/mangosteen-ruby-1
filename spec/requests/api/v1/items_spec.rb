@@ -30,14 +30,14 @@ RSpec.describe "Api::V1::Items", type: :request do
     end
     it "获取账目列表-按日期筛选" do
       gen_common_item_attr => { user: , common_item_attr: }
-      itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
-      itemObj2 = { **common_item_attr, created_at: Time.now + 1.day }
-      itemObj3 = { **common_item_attr, created_at: Time.now + 1.month }
+      itemObj1 = { **common_item_attr, happened_at: Time.now - 1.day }
+      itemObj2 = { **common_item_attr, happened_at: Time.now + 1.day }
+      itemObj3 = { **common_item_attr, happened_at: Time.now + 1.month }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
       item3 = Item.create itemObj3
 
-      get '/api/v1/items', params: { created_after: Time.now - 2.day, created_before: Time.now + 2.day },
+      get '/api/v1/items', params: { happened_after: Time.now - 2.day, happened_before: Time.now + 2.day },
         headers: user.generate_auth_header
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
@@ -53,7 +53,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
       item = Item.create common_item_attr
       get '/api/v1/items',
-        params: { created_after: Time.now - 1.day, created_before: Time.now + 1.day },
+        params: { happened_after: Time.now - 1.day, happened_before: Time.now + 1.day },
         headers: user.generate_auth_header
 
       expect(response).to have_http_status :ok
@@ -64,14 +64,14 @@ RSpec.describe "Api::V1::Items", type: :request do
     end
     it "获取账目列表-按日期筛选（边界条件：开始日期范围未传参完整）" do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
-      itemObj1 = { **common_item_attr, created_at: Time.now + 1.day }
-      itemObj2 = { **common_item_attr, created_at: Time.now - 2.day }
+      itemObj1 = { **common_item_attr, happened_at: Time.now + 1.day }
+      itemObj2 = { **common_item_attr, happened_at: Time.now - 2.day }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
 
       get '/api/v1/items',
         headers: user.generate_auth_header,
-        params: { created_after: Time.now - 1.day }
+        params: { happened_after: Time.now - 1.day }
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
@@ -81,14 +81,14 @@ RSpec.describe "Api::V1::Items", type: :request do
     end
     it "获取账目列表-按日期筛选（边界条件：结束日期范围未传参完整）" do
       gen_common_item_attr(custom_date_time: Time.now) => { user: , common_item_attr: }
-      itemObj1 = { **common_item_attr, created_at: Time.now - 1.day }
-      itemObj2 = { **common_item_attr, created_at: Time.now + 2.day }
+      itemObj1 = { **common_item_attr, happened_at: Time.now - 1.day }
+      itemObj2 = { **common_item_attr, happened_at: Time.now + 2.day }
       item1 = Item.create itemObj1
       item2 = Item.create itemObj2
 
       get '/api/v1/items',
         headers: user.generate_auth_header,
-        params: { created_before: Time.now + 1.day }
+        params: { happened_before: Time.now + 1.day }
       expect(response).to have_http_status :ok
       json = JSON.parse response.body
       expect(json['resources'].size).to eq 1
