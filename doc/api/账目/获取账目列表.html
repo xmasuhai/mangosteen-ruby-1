@@ -205,24 +205,48 @@ table th, table td {
                   <span class="description">备注</span>
                 </td>
               </tr>
+              <tr>
+                <td>
+                    <span class="name">summary[expenses]</span>
+                </td>
+                <td>
+                  <span class="description">支出总额（单位：分）</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">summary[incomes]</span>
+                </td>
+                <td>
+                  <span class="description">收入总额（单位：分）</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                    <span class="name">summary[balance]</span>
+                </td>
+                <td>
+                  <span class="description">收支差额（支出 - 收入，单位：分）</span>
+                </td>
+              </tr>
             </tbody>
           </table>
 
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMTg3LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODM2ODg1MX0.qxZnd6d7cSkoHMfNJzZgcgA9T-DBIbe1eosW913uj-0
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMzcwLCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODQ2Mjg3NX0.qyp1RGZnUdNjM6paq0-CqDAYKf5p_pLykPKuhZD8xBA
 Accept: application/json
 Content-Type: application/json
 Host: example.org
 Cookie: </pre>
 
           <h4>Route</h4>
-          <pre class="request route highlight">GET /api/v1/items?happened_after=2026-12-17+16%3A54%3A11+%2B0800&amp;happened_before=2027-01-06+16%3A54%3A11+%2B0800</pre>
+          <pre class="request route highlight">GET /api/v1/items?happened_after=2026-12-18+19%3A01%3A15+%2B0800&amp;happened_before=2027-01-07+19%3A01%3A15+%2B0800</pre>
 
             <h4>Query Parameters</h4>
-            <pre class="request query_parameters highlight">happened_after: 2026-12-17 16:54:11 +0800
-happened_before: 2027-01-06 16:54:11 +0800</pre>
+            <pre class="request query_parameters highlight">happened_after: 2026-12-18 19:01:15 +0800
+happened_before: 2027-01-07 19:01:15 +0800</pre>
 
 
 
@@ -235,147 +259,152 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;dd317e544994adc5ad15f5b7db8a2e13&quot;
+etag: W/&quot;a64dabc72366291c94f79666447fbc69&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 4c83fa2c-2b50-4376-89c4-7a2690eaaefe
-x-runtime: 0.012051
-content-length: 2134</pre>
+x-request-id: bc090b6e-c385-4c6d-b470-61497db096e7
+x-runtime: 0.010861
+content-length: 2187</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
               <h4>Body</h4>
               <pre class="response body">{
   &quot;resources&quot;: [
     {
-      &quot;id&quot;: 2865,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3245,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.731Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.738Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.738Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.925Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.930Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.930Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2866,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3246,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.739Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.740Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.740Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.931Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.932Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.932Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2867,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3247,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.741Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.743Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.743Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.933Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.934Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.934Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2868,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3248,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.744Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.745Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.745Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.935Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.936Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.936Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2869,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3249,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.746Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.747Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.747Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.936Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.937Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.937Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2870,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3250,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.748Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.749Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.749Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.938Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.939Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.939Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2871,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3251,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.751Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.752Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.752Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.940Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.941Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.941Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2872,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3252,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.753Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.754Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.754Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.942Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.943Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.943Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     },
     {
-      &quot;id&quot;: 2873,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3253,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.755Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.756Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.756Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.944Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.944Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.944Z&quot;,
       &quot;kind&quot;: &quot;expenses&quot;
     },
     {
-      &quot;id&quot;: 2874,
-      &quot;user_id&quot;: 2187,
+      &quot;id&quot;: 3254,
+      &quot;user_id&quot;: 2370,
       &quot;amount&quot;: 100,
       &quot;note&quot;: null,
       &quot;tags_id&quot;: [
-        3335
+        3602
       ],
-      &quot;happened_at&quot;: &quot;2026-12-27T08:54:11.757Z&quot;,
-      &quot;created_at&quot;: &quot;2026-12-27T08:54:11.758Z&quot;,
-      &quot;updated_at&quot;: &quot;2026-12-27T08:54:11.758Z&quot;,
+      &quot;happened_at&quot;: &quot;2026-12-28T11:01:15.945Z&quot;,
+      &quot;created_at&quot;: &quot;2026-12-28T11:01:15.946Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-28T11:01:15.946Z&quot;,
       &quot;kind&quot;: &quot;incomes&quot;
     }
   ],
+  &quot;summary&quot;: {
+    &quot;expenses&quot;: 500,
+    &quot;incomes&quot;: 500,
+    &quot;balance&quot;: 0
+  },
   &quot;pager&quot;: {
     &quot;page&quot;: 1,
     &quot;per_page&quot;: 10,

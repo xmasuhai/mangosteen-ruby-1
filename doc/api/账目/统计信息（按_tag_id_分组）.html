@@ -187,18 +187,18 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMTkwLCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODM2ODg1MX0.XczPD5tSe2d_g3NJlDxMnNkB-Kwkmy6ObXBWsGlam_c
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMzc0LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODQ2Mjg3Nn0.OUyHTKEVDxG0DHeiH1_RwqVrNRXEuZUFTdWi0M8KmKI
 Accept: application/json
 Content-Type: application/json
 Host: example.org
 Cookie: </pre>
 
           <h4>Route</h4>
-          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-12-17&amp;happened_before=2027-01-06&amp;kind=expenses&amp;group_by=tag_id</pre>
+          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-12-18&amp;happened_before=2027-01-07&amp;kind=expenses&amp;group_by=tag_id</pre>
 
             <h4>Query Parameters</h4>
-            <pre class="request query_parameters highlight">happened_after: 2026-12-17
-happened_before: 2027-01-06
+            <pre class="request query_parameters highlight">happened_after: 2026-12-18
+happened_before: 2027-01-07
 kind: expenses
 group_by: tag_id</pre>
 
@@ -213,10 +213,10 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;39d2f591100d235c517c17a2f151fe1a&quot;
+etag: W/&quot;dd2b9c8eed007c4b5acecded6961984c&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 3d34b1e4-8f2d-46b4-b170-ec09dfcb00f2
-x-runtime: 0.002204
+x-request-id: 295a1408-9d79-41b5-9ff0-4f3b1c1e3ebe
+x-runtime: 0.002648
 content-length: 111</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
@@ -224,15 +224,15 @@ content-length: 111</pre>
               <pre class="response body">{
   &quot;groups&quot;: [
     {
-      &quot;tag_id&quot;: 3341,
+      &quot;tag_id&quot;: 3609,
       &quot;amount&quot;: 500
     },
     {
-      &quot;tag_id&quot;: 3339,
+      &quot;tag_id&quot;: 3607,
       &quot;amount&quot;: 400
     },
     {
-      &quot;tag_id&quot;: 3340,
+      &quot;tag_id&quot;: 3608,
       &quot;amount&quot;: 300
     }
   ],
