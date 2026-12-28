@@ -25,6 +25,12 @@ resource "账目" do
       response_field :note, "备注"
     end
 
+    with_options scope: :summary do
+      response_field :expenses, "支出总额（单位：分）"
+      response_field :incomes, "收入总额（单位：分）"
+      response_field :balance, "收支差额（支出 - 收入，单位：分）"
+    end
+
     # 传参声明示例
     let(:happened_after) { Time.now - 10.day }
     let(:happened_before) { Time.now + 10.day }
@@ -41,6 +47,22 @@ resource "账目" do
       json = JSON.parse response_body
       expect(json["resources"].size).to eq 10
       expect(json['pager']['count']).to eq 11
+    end
+
+    example "获取账目列表—返回收支汇总" do
+      tag = Tag.create! name: 'tag', sign: '😄', user_id: current_user.id
+      Item.create! kind: "expenses", amount: 100, user_id: current_user.id,
+        tags_id: [tag.id], happened_at: Time.now
+      Item.create! kind: "incomes", amount: 400, user_id: current_user.id,
+        tags_id: [tag.id], happened_at: Time.now
+
+      do_request
+      expect(status).to eq 200
+      json = JSON.parse response_body
+      expect(json["resources"].size).to eq 2
+      expect(json["summary"]["expenses"]).to eq 100
+      expect(json["summary"]["incomes"]).to eq 400
+      expect(json["summary"]["balance"]).to eq(-300)
     end
   end
 

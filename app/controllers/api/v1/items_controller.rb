@@ -8,8 +8,16 @@ class Api::V1::ItemsController < ApplicationController
       .where(user_id: current_user_id)
       .where({ happened_at: params[:happened_after]..params[:happened_before] })
       .page(params[:page])
+    initValue = { expenses: 0, incomes: 0 }
+    summary = items.inject (initValue) { | result, item|
+      result[item.kind.to_sym] += item.amount
+      result
+    }
+    summary[:balance] = summary[:expenses] - summary[:incomes]
+
     render json: {
       resources: items,
+      summary:,
       pager: {
         page: params[:page] || 1,
         per_page: Item.default_per_page,

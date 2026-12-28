@@ -97,6 +97,68 @@ RSpec.describe "Api::V1::Items", type: :request do
     end
   end
 
+  describe "账目列表响应中的 summary 汇总字段" do
+    it "已登录时，summary 反映当前页账目的收支汇总，balance = expenses - incomes" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+
+      Item.create! kind: "expenses", amount: 100, happened_at: (Time.now - 2.day),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 200, happened_at: (Time.now - 2.day),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "incomes", amount: 500, happened_at: (Time.now - 2.day),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "incomes", amount: 1000, happened_at: (Time.now - 2.day),
+        user_id: user.id, tags_id: [tag.id]
+
+      get '/api/v1/items', headers: user.generate_auth_header
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+
+      expect(json['summary']['expenses']).to eq 300
+      expect(json['summary']['incomes']).to eq 1500
+      expect(json['summary']['balance']).to eq(-1200)
+    end
+
+    it "未登录时返回 401，且不包含 summary" do
+      get '/api/v1/items'
+      expect(response).to have_http_status :unauthorized
+      json = JSON.parse response.body
+      expect(json['summary']).to be_nil
+    end
+
+    it "按日期筛选后，summary 仅反映筛选范围内的账目" do
+      user = User.create email: '1@163.com'
+      tag = Tag.create! name: 'tag1', sign: '🍎', user_id: user.id
+
+      Item.create! kind: "expenses", amount: 100, happened_at: (Time.now - 2.day),
+        user_id: user.id, tags_id: [tag.id]
+      Item.create! kind: "expenses", amount: 999, happened_at: (Time.now + 2.day),
+        user_id: user.id, tags_id: [tag.id]
+
+      get '/api/v1/items',
+        params: { happened_after: (Time.now - 3.day), happened_before: (Time.now + 1.day) },
+        headers: user.generate_auth_header
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+
+      expect(json['resources'].size).to eq 1
+      expect(json['summary']['expenses']).to eq 100
+      expect(json['summary']['incomes']).to eq 0
+      expect(json['summary']['balance']).to eq 100
+    end
+
+    it "无账目时 summary 全为 0" do
+      user = User.create email: '1@163.com'
+
+      get '/api/v1/items', headers: user.generate_auth_header
+      expect(response).to have_http_status :ok
+      json = JSON.parse response.body
+
+      expect(json['summary']).to eq('expenses' => 0, 'incomes' => 0, 'balance' => 0)
+    end
+  end
+
   describe "创建账目" do
     it "未登录创建" do
       post '/api/v1/items', params: { amount: 99, tags_id: [1, 2], happened_at: Time.now, kind: 'expense' }
