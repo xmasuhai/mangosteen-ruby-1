@@ -175,7 +175,7 @@ table th, table td {
               </tr>
               <tr>
                 <td>
-                    <span class="name">total</span>
+                    <span class="name">summary</span>
                 </td>
                 <td>
                   <span class="description">总金额（单位：分）</span>
@@ -187,18 +187,18 @@ table th, table td {
           <h3>Request</h3>
 
             <h4>Headers</h4>
-            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyMzc0LCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODQ2Mjg3Nn0.OUyHTKEVDxG0DHeiH1_RwqVrNRXEuZUFTdWi0M8KmKI
+            <pre class="request headers">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoyNDkzLCJlbWFpbCI6IjFAMTYzLmNvbSIsImV4cCI6MTc5ODY0NjY1MX0.9DBAQoC60qbEQn9cQA5fxf6PgMdU2O33DcniBeFHcpQ
 Accept: application/json
 Content-Type: application/json
 Host: example.org
 Cookie: </pre>
 
           <h4>Route</h4>
-          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-12-18&amp;happened_before=2027-01-07&amp;kind=expenses&amp;group_by=tag_id</pre>
+          <pre class="request route highlight">GET /api/v1/items/summary?happened_after=2026-12-20&amp;happened_before=2027-01-09&amp;kind=expenses&amp;group_by=tag_id</pre>
 
             <h4>Query Parameters</h4>
-            <pre class="request query_parameters highlight">happened_after: 2026-12-18
-happened_before: 2027-01-07
+            <pre class="request query_parameters highlight">happened_after: 2026-12-20
+happened_before: 2027-01-09
 kind: expenses
 group_by: tag_id</pre>
 
@@ -213,30 +213,30 @@ x-permitted-cross-domain-policies: none
 referrer-policy: strict-origin-when-cross-origin
 content-type: application/json; charset=utf-8
 vary: Accept
-etag: W/&quot;dd2b9c8eed007c4b5acecded6961984c&quot;
+etag: W/&quot;15e9c470938ff9f1511a254150ea605d&quot;
 cache-control: max-age=0, private, must-revalidate
-x-request-id: 295a1408-9d79-41b5-9ff0-4f3b1c1e3ebe
-x-runtime: 0.002648
-content-length: 111</pre>
+x-request-id: 8733a9c2-5e5e-4dd8-adb3-af1385897244
+x-runtime: 0.002217
+content-length: 113</pre>
             <h4>Status</h4>
             <pre class="response status">200 OK</pre>
               <h4>Body</h4>
               <pre class="response body">{
   &quot;groups&quot;: [
     {
-      &quot;tag_id&quot;: 3609,
+      &quot;tag_id&quot;: 3790,
       &quot;amount&quot;: 500
     },
     {
-      &quot;tag_id&quot;: 3607,
+      &quot;tag_id&quot;: 3788,
       &quot;amount&quot;: 400
     },
     {
-      &quot;tag_id&quot;: 3608,
+      &quot;tag_id&quot;: 3789,
       &quot;amount&quot;: 300
     }
   ],
-  &quot;total&quot;: 600
+  &quot;summary&quot;: 600
 }</pre>
       </div>
     </div>
