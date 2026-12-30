@@ -221,7 +221,7 @@ RSpec.describe "Api::V1::Items", type: :request do
         params: { kind: 'expenses', group_by: 'happened_at' }
 
       expect(response).to have_http_status :ok
-      expect(JSON.parse(response.body)).to eq('groups' => [], 'total' => 0 )
+      expect(JSON.parse(response.body)).to eq('groups' => [], 'summary' => 0 )
     end
 
     it "按天分组，筛选排序" do
@@ -263,7 +263,7 @@ RSpec.describe "Api::V1::Items", type: :request do
       expect(json['groups'][1]['amount']).to eq 300
       expect(json['groups'][2]['happened_at']).to eq happened_at_2&.in_time_zone("Asia/Shanghai")&.strftime("%F")
       expect(json['groups'][2]['amount']).to eq 300
-      expect(json['total']).to eq 900
+      expect(json['summary']).to eq 900
     end
 
     it "按标签ID分组，筛选排序" do
@@ -279,7 +279,7 @@ RSpec.describe "Api::V1::Items", type: :request do
         user_id: user.id, tags_id: [tag2.id, tag3.id]
       Item.create! kind: "expenses", amount: 300, happened_at: Time.now&.strftime("%F"),
         user_id: user.id, tags_id: [tag3.id, tag1.id]
-      # total amount tag1 400, tag2 300, tag3 500
+      # summary amount tag1 400, tag2 300, tag3 500
       # order by amount desc: tag3, tag1, tag2
       get '/api/v1/items/summary',
         headers: user.generate_auth_header,
@@ -298,7 +298,7 @@ RSpec.describe "Api::V1::Items", type: :request do
         expect(json['groups'][1]['amount']).to eq 400
         expect(json['groups'][2]['tag_id']).to eq tag2.id
         expect(json['groups'][2]['amount']).to eq 300
-        expect(json['total']).to eq 600
+        expect(json['summary']).to eq 600
     end
   end
 

@@ -108,7 +108,7 @@ resource "账目" do
     parameter :kind, "账目类型（可选值：expenses, incomes）", required: true, enum: ["expenses", "incomes"]
     parameter :group_by, "分组依据（可选值：tag_id, happened_at", required: true, enum: ["tag_id", "happened_at"]
     response_field :groups, "分组信息列表"
-    response_field :total, "总金额（单位：分）"
+    response_field :summary, "总金额（单位：分）"
     let(:happened_after) { (Time.now - 10.day)&.strftime("%F") }
     let(:happened_before) { (Time.now + 10.day)&.strftime("%F") }
     let(:kind) { "expenses" }
@@ -144,7 +144,7 @@ resource "账目" do
       expect(json["groups"][1]["amount"]).to eq 300
       expect(json["groups"][2]["happened_at"]).to eq happened_at_2&.strftime("%F")
       expect(json["groups"][2]["amount"]).to eq 300
-      expect(json["total"]).to eq 900
+      expect(json["summary"]).to eq 900
     end
 
     # let(:group_by) { "tag_id" }
@@ -171,7 +171,7 @@ resource "账目" do
       expect(json['groups'][1]['amount']).to eq 400
       expect(json['groups'][2]['tag_id']).to eq tag2.id
       expect(json['groups'][2]['amount']).to eq 300
-      expect(json["total"]).to eq 600
+      expect(json["summary"]).to eq 600
     end
   end
 

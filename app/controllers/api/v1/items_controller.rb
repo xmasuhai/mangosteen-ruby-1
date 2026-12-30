@@ -39,11 +39,11 @@ class Api::V1::ItemsController < ApplicationController
     tags_id = params[:tags_id] || []
     item = Item.new params.permit(:amount, :happened_at, :note, tags_id: [])
     item.user_id = current_user_id
-  render json: { resource: item } if item.save!
+    render json: { resource: item } if item.save!
   rescue ActiveRecord::RecordInvalid => e
-    return render json: { errors: e.record.errors.full_messages },
+    return render json: { errors: record_errors_full_messages(e.record) },
       status: :forbidden unless tags_id & all_user_tag_ids == tags_id
-    render json: { errors: item.errors }, status: :unprocessable_content
+    render json: { errors: e.record.errors }, status: :unprocessable_content
   end
 
   # 账目统计.
@@ -83,9 +83,16 @@ class Api::V1::ItemsController < ApplicationController
 
     render json: {
       groups:,
-      total: items.sum(:amount)
+      summary: items.sum(:amount)
     }
   end
 
   # TODO: 添加更多方法
+
+  private
+
+  # Encapsulate the Law of Demeter chain: exception -> record -> errors -> full_messages
+  def record_errors_full_messages(record)
+    record.errors.full_messages
+  end
 end
